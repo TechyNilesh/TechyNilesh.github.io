@@ -23,7 +23,7 @@ export default function About() {
           My expertise spans the complete AI development lifecycle — from research and development to deployment
           of production systems. I have contributed to open-source projects with{' '}
           <span className="font-medium text-foreground">80k+ downloads</span>, published research
-          papers in top-tier conferences (KDD, PAKDD), and developed AI solutions for healthcare, finance, and
+          papers in top-tier conferences (KDD, PAKDD), and developed AI solutions across diverse industries and domains.
         </p>
       </div>
     </SectionWrapper>
