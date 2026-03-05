@@ -66,7 +66,7 @@ export default function Hero() {
             <span className="hidden sm:inline text-border">|</span>
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary/70" />
-              <span>Hamilton, New Zealand</span>
+              <span>Auckland, New Zealand</span>
             </div>
           </div>
         </div>
