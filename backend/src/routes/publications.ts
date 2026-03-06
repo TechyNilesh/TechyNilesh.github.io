@@ -40,11 +40,13 @@ publicationRoutes.get('/:slug', async (c) => {
 
 publicationRoutes.post('/', async (c) => {
   const body = await c.req.json();
+  const slug = body.slug || `pub-${Date.now()}`;
+  const type = body.type || 'conference';
   const result = await c.env.DB.prepare(`
     INSERT INTO publications (title, authors, venue, year, date, abstract, keywords, doi, paper_link, type, slug)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).bind(body.title, JSON.stringify(body.authors), body.venue, body.year, body.date,
-    body.abstract, JSON.stringify(body.keywords), body.doi, body.paper_link, body.type, body.slug).run();
+  `).bind(body.title || 'Untitled', JSON.stringify(body.authors || []), body.venue || '', body.year || new Date().getFullYear(), body.date || '',
+    body.abstract || '', JSON.stringify(body.keywords || []), body.doi || '', body.paper_link || '', type, slug).run();
   return c.json({ id: result.meta.last_row_id }, 201);
 });
 

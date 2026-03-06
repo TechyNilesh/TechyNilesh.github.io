@@ -14,16 +14,22 @@ profileRoutes.get('/', async (c) => {
     result.resume_url = sorted[0].key;
   }
 
+  // Parse JSON fields
+  result.social_links = JSON.parse(result.social_links as string || '[]');
+  result.about_paragraphs = JSON.parse(result.about_paragraphs as string || '[]');
+
   return c.json(result);
 });
 
 profileRoutes.put('/', async (c) => {
   const body = await c.req.json();
   await c.env.DB.prepare(`
-    UPDATE profile SET name = ?, title = ?, bio = ?, location = ?, email = ?,
-    profile_image_url = ?, resume_url = ?, updated_at = CURRENT_TIMESTAMP
+    UPDATE profile SET name = ?, title = ?, location = ?,
+    profile_image_url = ?, resume_url = ?, organization_name = ?, organization_url = ?,
+    social_links = ?, about_paragraphs = ?, updated_at = CURRENT_TIMESTAMP
     WHERE id = 1
-  `).bind(body.name, body.title, body.bio, body.location, body.email,
-    body.profile_image_url, body.resume_url).run();
+  `).bind(body.name, body.title, body.location,
+    body.profile_image_url, body.resume_url, body.organization_name, body.organization_url,
+    JSON.stringify(body.social_links), JSON.stringify(body.about_paragraphs)).run();
   return c.json({ success: true });
 });

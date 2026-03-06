@@ -24,11 +24,13 @@ mediaRoutes.get('/', async (c) => {
 
 mediaRoutes.post('/', async (c) => {
   const body = await c.req.json();
+  const slug = body.slug || `media-${Date.now()}`;
+  const type = body.type || 'presentation';
   const result = await c.env.DB.prepare(`
     INSERT INTO media (title, type, date, description, source, tags, links, slug, sort_order)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).bind(body.title, body.type, body.date, body.description, body.source,
-    JSON.stringify(body.tags), JSON.stringify(body.links), body.slug, body.sort_order ?? 0).run();
+  `).bind(body.title || 'Untitled', type, body.date || '', body.description || '', body.source || '',
+    JSON.stringify(body.tags || []), JSON.stringify(body.links || []), slug, body.sort_order ?? 0).run();
   return c.json({ id: result.meta.last_row_id }, 201);
 });
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './layout/Navigation';
 import Footer from './layout/Footer';
 import HomePage from './pages/home/HomePage';
@@ -8,10 +8,13 @@ import PublicationsPage from './pages/PublicationsPage';
 import MediaPage from './pages/MediaPage';
 import ProjectsPage from './pages/ProjectsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import AdminPage from './pages/admin/AdminPage';
 import UniversalLoader from './components/UniversalLoader';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
 
   useEffect(() => {
     const hideLoader = () => setIsLoading(false);
@@ -29,8 +32,16 @@ function App() {
     };
   }, []);
 
-  if (isLoading) {
+  if (isLoading && !isAdmin) {
     return <UniversalLoader />;
+  }
+
+  if (isAdmin) {
+    return (
+      <Routes>
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    );
   }
 
   return (

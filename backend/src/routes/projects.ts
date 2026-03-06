@@ -23,11 +23,13 @@ projectRoutes.get('/', async (c) => {
 
 projectRoutes.post('/', async (c) => {
   const body = await c.req.json();
+  const slug = body.slug || `project-${Date.now()}`;
+  const type = body.type || 'opensource';
   const result = await c.env.DB.prepare(`
     INSERT INTO projects (title, type, subtitle, description, tags, link, github_url, slug, sort_order)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).bind(body.title, body.type, body.subtitle, body.description,
-    JSON.stringify(body.tags), body.link, body.github_url, body.slug, body.sort_order ?? 0).run();
+  `).bind(body.title || 'Untitled', type, body.subtitle || '', body.description || '',
+    JSON.stringify(body.tags || []), body.link || '', body.github_url || '', slug, body.sort_order ?? 0).run();
   return c.json({ id: result.meta.last_row_id }, 201);
 });
 

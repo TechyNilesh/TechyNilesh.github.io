@@ -12,11 +12,17 @@ import { achievementRoutes } from './routes/achievements.ts';
 import { certificationRoutes } from './routes/certifications.ts';
 import { uploadRoutes } from './routes/upload.ts';
 import { assetRoutes } from './routes/assets.ts';
+import { imageRoutes } from './routes/images.ts';
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.use('*', cors({
-  origin: ['http://localhost:5173', 'https://nileshverma.com', 'https://www.nileshverma.com'],
+  origin: (origin) => {
+    if (!origin) return 'https://nileshverma.com';
+    if (origin.startsWith('http://localhost:')) return origin;
+    if (origin === 'https://nileshverma.com' || origin === 'https://www.nileshverma.com') return origin;
+    return null as unknown as string;
+  },
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE'],
 }));
 
@@ -31,6 +37,7 @@ app.route('/api/achievements', achievementRoutes);
 app.route('/api/certifications', certificationRoutes);
 app.route('/api/upload', uploadRoutes);
 app.route('/api/assets', assetRoutes);
+app.route('/api/images', imageRoutes);
 
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
 
