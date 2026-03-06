@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Upload, X, Image as ImageIcon } from 'lucide-react';
 import { API } from '../../../lib/api';
 import type { ImageData } from '../types';
@@ -9,16 +9,18 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
 }) {
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const dropRef = useRef<HTMLDivElement>(null);
 
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files?.length) return;
+  const uploadFiles = async (files: File[]) => {
+    if (!files.length || uploading) return;
     setUploading(true);
     setMsg('');
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        const ext = file.name.split('.').pop();
+        if (!file.type.startsWith('image/')) continue;
+        const ext = file.name.split('.').pop() || 'png';
         const nextOrder = images.length + i + 1;
         const key = `portfolio/images/${entityType}/${entitySlug}/${nextOrder}.${ext}`;
         await API.upload(file, key);
@@ -33,8 +35,46 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
       setMsg('Upload error: ' + (err instanceof Error ? err.message : 'unknown'));
     }
     setUploading(false);
+  };
+
+  const handleFileInput = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    await uploadFiles(files);
     e.target.value = '';
   };
+
+  // Drag & drop
+  const handleDragOver = (e: React.DragEvent) => { e.preventDefault(); setDragging(true); };
+  const handleDragLeave = (e: React.DragEvent) => {
+    if (dropRef.current && !dropRef.current.contains(e.relatedTarget as Node)) setDragging(false);
+  };
+  const handleDrop = async (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    await uploadFiles(files);
+  };
+
+  // Paste
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files: File[] = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          const file = items[i].getAsFile();
+          if (file) files.push(file);
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        uploadFiles(files);
+      }
+    };
+    document.addEventListener('paste', handlePaste);
+    return () => document.removeEventListener('paste', handlePaste);
+  }, [entityType, entitySlug, images.length, uploading]);
 
   const handleDelete = async (img: ImageData) => {
     try {
@@ -56,22 +96,34 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
         <label className={`text-xs px-2 py-1 rounded cursor-pointer ${uploading ? 'bg-muted' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
           <Upload className="w-3 h-3 inline mr-1" />
           {uploading ? 'Uploading...' : 'Upload'}
-          <input type="file" multiple accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
+          <input type="file" multiple accept="image/*" className="hidden" onChange={handleFileInput} disabled={uploading} />
         </label>
       </div>
-      {images.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-2">
-          {images.map((img) => (
-            <div key={img.id} className="relative group w-20 h-20">
-              <img src={API.assetUrl(img.r2_key)} alt={img.alt} className="w-full h-full object-cover rounded" />
-              <button onClick={() => handleDelete(img)}
-                className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                <X className="w-3 h-3" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
+
+      {/* Drop zone */}
+      <div ref={dropRef}
+        onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}
+        className={`border-2 border-dashed rounded-lg p-4 text-center transition-colors mb-2 ${
+          dragging ? 'border-primary bg-primary/5' : 'border-border/50 hover:border-border'
+        }`}>
+        {images.length > 0 ? (
+          <div className="flex flex-wrap gap-2 justify-center">
+            {images.map((img) => (
+              <div key={img.id} className="relative group w-20 h-20">
+                <img src={API.assetUrl(img.r2_key)} alt={img.alt} className="w-full h-full object-cover rounded" />
+                <button onClick={() => handleDelete(img)}
+                  className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        <p className="text-xs text-muted-foreground/60 mt-2">
+          {uploading ? 'Uploading...' : 'Drop images here, paste from clipboard, or click Upload'}
+        </p>
+      </div>
+
       <StatusMsg msg={msg} />
     </div>
   );

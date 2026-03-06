@@ -2,6 +2,9 @@ name = "nilesh-verma-portfolio-backend"
 main = "src/index.ts"
 compatibility_date = "2024-12-30"
 
+[observability]
+enabled = true
+
 [[d1_databases]]
 binding = "DB"
 database_name = "nilesh-portfolio-db"

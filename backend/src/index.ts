@@ -17,6 +17,20 @@ import { imageRoutes } from './routes/images.ts';
 
 const app = new Hono<{ Bindings: Env }>();
 
+// Global error handler
+app.onError((err, c) => {
+  console.error(`[ERROR] ${c.req.method} ${c.req.path}:`, err.message, err.stack);
+  return c.json({ error: 'Internal server error' }, 500);
+});
+
+// Request logging
+app.use('*', async (c, next) => {
+  const start = Date.now();
+  await next();
+  const ms = Date.now() - start;
+  console.log(`${c.req.method} ${c.req.path} ${c.res.status} ${ms}ms`);
+});
+
 app.use('*', cors({
   origin: (origin) => {
     if (!origin) return 'https://nileshverma.com';
