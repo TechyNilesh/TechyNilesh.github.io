@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, ExternalLink, FileText } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import SectionWrapper from '../../../components/SectionWrapper';
+import { useApi } from '../../../hooks/useApi';
 import { API } from '../../../lib/api';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
@@ -9,9 +10,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url,
 ).toString();
 
-const RESUME_URL = API.assetUrl('portfolio/documents/Nilesh-Verma-CV-Latest.pdf');
-
-function ResumePagePreview({ pageNumber }: { pageNumber: number }) {
+function ResumePagePreview({ pageNumber, resumeUrl }: { pageNumber: number; resumeUrl: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -19,7 +18,7 @@ function ResumePagePreview({ pageNumber }: { pageNumber: number }) {
     let cancelled = false;
     const render = async () => {
       try {
-        const pdf = await pdfjsLib.getDocument(RESUME_URL).promise;
+        const pdf = await pdfjsLib.getDocument(resumeUrl).promise;
         const page = await pdf.getPage(pageNumber);
         const canvas = canvasRef.current;
         if (!canvas || cancelled) return;
@@ -39,11 +38,11 @@ function ResumePagePreview({ pageNumber }: { pageNumber: number }) {
     };
     render();
     return () => { cancelled = true; };
-  }, [pageNumber]);
+  }, [pageNumber, resumeUrl]);
 
   return (
     <a
-      href={RESUME_URL}
+      href={resumeUrl}
       target="_blank"
       rel="noopener noreferrer"
       className="group block relative rounded-lg overflow-hidden border border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5"
@@ -70,19 +69,24 @@ function ResumePagePreview({ pageNumber }: { pageNumber: number }) {
 }
 
 export default function Resume() {
+  const { data: profile } = useApi<{ resume_url?: string }>('/api/profile', {});
+  const resumeUrl = profile.resume_url ? API.assetUrl(profile.resume_url) : '';
+
+  if (!resumeUrl) return null;
+
   return (
     <SectionWrapper id="resume" title="Resume" hideDivider>
       <div className="space-y-8">
         {/* PDF Preview - Both Pages */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <ResumePagePreview pageNumber={1} />
-          <ResumePagePreview pageNumber={2} />
+          <ResumePagePreview pageNumber={1} resumeUrl={resumeUrl} />
+          <ResumePagePreview pageNumber={2} resumeUrl={resumeUrl} />
         </div>
 
         {/* Download Button */}
         <div className="flex justify-center">
           <a
-            href={RESUME_URL}
+            href={resumeUrl}
             download
             className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium text-sm tracking-wide"
           >
