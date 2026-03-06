@@ -4,6 +4,15 @@ import { API } from '../../../lib/api';
 import type { ImageData } from '../types';
 import StatusMsg from './StatusMsg';
 
+function toPathSegment(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 export default function ImageManager({ entityType, entitySlug, images, onRefresh }: {
   entityType: string; entitySlug: string; images: ImageData[]; onRefresh: () => void;
 }) {
@@ -14,19 +23,25 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
 
   const uploadFiles = async (files: File[]) => {
     if (!files.length || uploading) return;
+    const safeEntityType = toPathSegment(entityType);
+    const safeEntitySlug = toPathSegment(entitySlug);
+    if (!safeEntityType || !safeEntitySlug) {
+      setMsg('Save a valid slug before uploading images');
+      return;
+    }
     setUploading(true);
     setMsg('');
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         if (!file.type.startsWith('image/')) continue;
-        const ext = file.name.split('.').pop() || 'png';
+        const ext = (file.name.split('.').pop() || 'png').toLowerCase();
         const nextOrder = images.length + i + 1;
-        const key = `portfolio/images/${entityType}/${entitySlug}/${nextOrder}.${ext}`;
+        const key = `portfolio/images/${safeEntityType}/${safeEntitySlug}/${nextOrder}.${ext}`;
         await API.upload(file, key);
         await API.post('/api/images', {
           entity_type: entityType, entity_slug: entitySlug,
-          r2_key: key, alt: `${entitySlug} image ${nextOrder}`, sort_order: nextOrder,
+          r2_key: key, alt: `${safeEntitySlug} image ${nextOrder}`, sort_order: nextOrder,
         });
       }
       setMsg('Uploaded successfully');

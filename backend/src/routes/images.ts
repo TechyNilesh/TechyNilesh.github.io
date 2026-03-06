@@ -6,7 +6,7 @@ export const imageRoutes = new Hono<{ Bindings: Env }>();
 imageRoutes.get('/', async (c) => {
   const entityType = c.req.query('entity_type');
   const entitySlug = c.req.query('entity_slug');
-  let query = 'SELECT * FROM images';
+  let query = 'SELECT id, entity_type, entity_slug, r2_key, alt_text AS alt, sort_order, uploaded_at FROM images';
   const binds: string[] = [];
   if (entityType && entitySlug) {
     query += ' WHERE entity_type = ? AND entity_slug = ?';
@@ -20,7 +20,7 @@ imageRoutes.get('/', async (c) => {
 imageRoutes.post('/', async (c) => {
   const body = await c.req.json();
   const result = await c.env.DB.prepare(`
-    INSERT INTO images (entity_type, entity_slug, r2_key, alt, sort_order)
+    INSERT INTO images (entity_type, entity_slug, r2_key, alt_text, sort_order)
     VALUES (?, ?, ?, ?, ?)
   `).bind(body.entity_type, body.entity_slug, body.r2_key, body.alt ?? '', body.sort_order ?? 0).run();
   return c.json({ id: result.meta.last_row_id }, 201);

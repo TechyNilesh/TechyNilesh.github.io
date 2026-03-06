@@ -17,14 +17,16 @@ export default function ProfileTab() {
   const save = async () => {
     if (!data) return;
     try {
+      let nextData = data;
       if (imgFile) {
-        const ext = imgFile.name.split('.').pop();
-        const key = `portfolio/images/profile.${ext}`;
+        const ext = (imgFile.name.split('.').pop() || 'png').toLowerCase();
+        const key = `portfolio/images/profile/profile-${Date.now()}.${ext}`;
         await API.upload(imgFile, key);
-        data.profile_image_url = key;
+        nextData = { ...data, profile_image_url: key };
+        setData(nextData);
         setImgFile(null);
       }
-      await API.put('/api/profile', data);
+      await API.put('/api/profile', nextData);
       setMsg('Saved');
     } catch { setMsg('Error saving'); }
   };

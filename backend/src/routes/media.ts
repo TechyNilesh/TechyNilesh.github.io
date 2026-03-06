@@ -8,7 +8,7 @@ mediaRoutes.get('/', async (c) => {
 
   const mediaWithImages = await Promise.all(results.map(async (item) => {
     const { results: imgs } = await c.env.DB.prepare(
-      'SELECT * FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
+      'SELECT id, entity_type, entity_slug, r2_key, alt_text AS alt, sort_order, uploaded_at FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
     ).bind('media', item.slug).all();
 
     return {
@@ -37,11 +37,21 @@ mediaRoutes.post('/', async (c) => {
 mediaRoutes.put('/:id', async (c) => {
   const id = c.req.param('id');
   const body = await c.req.json();
+  const existing = await c.env.DB.prepare('SELECT slug FROM media WHERE id = ?').bind(id).first<{ slug: string }>();
+  if (!existing) return c.json({ error: 'Not found' }, 404);
+
   await c.env.DB.prepare(`
     UPDATE media SET title = ?, type = ?, date = ?, description = ?, source = ?,
     tags = ?, links = ?, slug = ?, sort_order = ? WHERE id = ?
   `).bind(body.title, body.type, body.date, body.description, body.source,
     JSON.stringify(body.tags), JSON.stringify(body.links), body.slug, body.sort_order ?? 0, id).run();
+
+  if (existing.slug !== body.slug) {
+    await c.env.DB.prepare(`
+      UPDATE images SET entity_slug = ? WHERE entity_type = ? AND entity_slug = ?
+    `).bind(body.slug, 'media', existing.slug).run();
+  }
+
   return c.json({ success: true });
 });
 

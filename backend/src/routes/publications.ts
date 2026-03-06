@@ -8,7 +8,7 @@ publicationRoutes.get('/', async (c) => {
 
   const pubsWithImages = await Promise.all(results.map(async (pub) => {
     const { results: imgs } = await c.env.DB.prepare(
-      'SELECT * FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
+      'SELECT id, entity_type, entity_slug, r2_key, alt_text AS alt, sort_order, uploaded_at FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
     ).bind('publication', pub.slug).all();
 
     return {
@@ -27,7 +27,7 @@ publicationRoutes.get('/:slug', async (c) => {
   if (!pub) return c.json({ error: 'Not found' }, 404);
 
   const { results: imgs } = await c.env.DB.prepare(
-    'SELECT * FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
+    'SELECT id, entity_type, entity_slug, r2_key, alt_text AS alt, sort_order, uploaded_at FROM images WHERE entity_type = ? AND entity_slug = ? ORDER BY sort_order'
   ).bind('publication', pub.slug).all();
 
   return c.json({
@@ -53,11 +53,21 @@ publicationRoutes.post('/', async (c) => {
 publicationRoutes.put('/:id', async (c) => {
   const id = c.req.param('id');
   const body = await c.req.json();
+  const existing = await c.env.DB.prepare('SELECT slug FROM publications WHERE id = ?').bind(id).first<{ slug: string }>();
+  if (!existing) return c.json({ error: 'Not found' }, 404);
+
   await c.env.DB.prepare(`
     UPDATE publications SET title = ?, authors = ?, venue = ?, year = ?, date = ?,
     abstract = ?, keywords = ?, doi = ?, paper_link = ?, type = ?, slug = ? WHERE id = ?
   `).bind(body.title, JSON.stringify(body.authors), body.venue, body.year, body.date,
     body.abstract, JSON.stringify(body.keywords), body.doi, body.paper_link, body.type, body.slug, id).run();
+
+  if (existing.slug !== body.slug) {
+    await c.env.DB.prepare(`
+      UPDATE images SET entity_slug = ? WHERE entity_type = ? AND entity_slug = ?
+    `).bind(body.slug, 'publication', existing.slug).run();
+  }
+
   return c.json({ success: true });
 });
 
