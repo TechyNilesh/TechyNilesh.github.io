@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Save, Trash2, Plus, Pencil } from 'lucide-react';
+import { Save, Trash2, Plus, Pencil, Image as ImageIcon } from 'lucide-react';
 import { API } from '../../../lib/api';
 import type { ImageData } from '../types';
 import { useHeaderAction } from '../AdminPage';
@@ -101,9 +101,16 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
         {items.map((item) => (
           <div key={item.id}
             className="flex items-center justify-between px-4 py-3 rounded-lg border border-border/50 hover:border-border hover:bg-accent/30 transition-colors group">
-            <span className="text-sm text-foreground truncate min-w-0 flex-1 mr-4">
-              {getLabel ? getLabel(item) : (item.slug || `#${item.id}`)}
-            </span>
+            <div className="min-w-0 flex-1 mr-4 flex items-center gap-2">
+              <span className="text-sm text-foreground truncate min-w-0">
+                {getLabel ? getLabel(item) : (item.slug || `#${item.id}`)}
+              </span>
+              {item.images?.length > 0 && (
+                <span className="shrink-0 inline-flex items-center text-primary/80" title={`${item.images.length} media attached`}>
+                  <ImageIcon className="w-4 h-4" />
+                </span>
+              )}
+            </div>
             <div className="flex gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
               <button onClick={() => openEdit(item)}
                 className="p-1.5 text-muted-foreground hover:text-primary rounded hover:bg-accent/50" title="Edit">
