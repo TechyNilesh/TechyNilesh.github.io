@@ -22,21 +22,18 @@ export default function Footer() {
             </span>
           </p>
 
-          {/* Tech Stack */}
-          <div className="flex items-center justify-center gap-3 text-muted-foreground/30 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            <span className="text-[10px] uppercase tracking-widest">Tech:</span>
-            <span className="text-[10px]">React</span>
-            <span className="text-[10px]">Tailwind</span>
-            <span className="text-[10px]">Vite</span>
+          <div className="flex items-center gap-4">
+            <a href="/admin" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/30 hover:text-primary transition-colors">
+              Login
+            </a>
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/50 hover:text-primary transition-colors group"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
+            </button>
           </div>
-
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/50 hover:text-primary transition-colors group"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-          </button>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import type { Env } from './types.ts';
+import { authRoutes, verifyToken } from './routes/auth.ts';
 import { profileRoutes } from './routes/profile.ts';
 import { experienceRoutes } from './routes/experiences.ts';
 import { educationRoutes } from './routes/education.ts';
@@ -24,7 +25,36 @@ app.use('*', cors({
     return null as unknown as string;
   },
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowHeaders: ['Content-Type', 'Authorization'],
 }));
+
+// Auth routes (public)
+app.route('/api/auth', authRoutes);
+
+// Protect all write operations (POST, PUT, DELETE) except auth and assets
+app.use('/api/*', async (c, next) => {
+  const method = c.req.method;
+  const path = c.req.path;
+
+  // Allow all GET requests (public reads)
+  if (method === 'GET') return next();
+
+  // Allow auth routes and asset uploads have their own check
+  if (path.startsWith('/api/auth')) return next();
+
+  // All other write operations require auth
+  const auth = c.req.header('Authorization');
+  if (!auth?.startsWith('Bearer ')) {
+    return c.json({ error: 'Unauthorized' }, 401);
+  }
+
+  const valid = await verifyToken(c.env.ADMIN_SECRET, auth.slice(7));
+  if (!valid) {
+    return c.json({ error: 'Invalid or expired token' }, 401);
+  }
+
+  return next();
+});
 
 app.route('/api/profile', profileRoutes);
 app.route('/api/experiences', experienceRoutes);

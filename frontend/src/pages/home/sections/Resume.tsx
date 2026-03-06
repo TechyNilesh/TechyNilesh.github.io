@@ -71,16 +71,25 @@ function ResumePagePreview({ pageNumber, resumeUrl }: { pageNumber: number; resu
 export default function Resume() {
   const { data: profile } = useApi<{ resume_url?: string }>('/api/profile', {});
   const resumeUrl = profile.resume_url ? API.assetUrl(profile.resume_url) : '';
+  const [pageCount, setPageCount] = useState(0);
 
-  if (!resumeUrl) return null;
+  useEffect(() => {
+    if (!resumeUrl) return;
+    pdfjsLib.getDocument(resumeUrl).promise.then((pdf) => {
+      setPageCount(pdf.numPages);
+    }).catch(() => {});
+  }, [resumeUrl]);
+
+  if (!resumeUrl || pageCount === 0) return null;
 
   return (
     <SectionWrapper id="resume" title="Resume" hideDivider>
       <div className="space-y-8">
-        {/* PDF Preview - Both Pages */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <ResumePagePreview pageNumber={1} resumeUrl={resumeUrl} />
-          <ResumePagePreview pageNumber={2} resumeUrl={resumeUrl} />
+        {/* PDF Preview - Dynamic pages */}
+        <div className={`grid gap-4 ${pageCount === 1 ? 'grid-cols-1 max-w-md mx-auto' : 'grid-cols-1 sm:grid-cols-2'}`}>
+          {Array.from({ length: pageCount }, (_, i) => (
+            <ResumePagePreview key={i + 1} pageNumber={i + 1} resumeUrl={resumeUrl} />
+          ))}
         </div>
 
         {/* Download Button */}
