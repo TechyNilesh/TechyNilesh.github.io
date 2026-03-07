@@ -99,7 +99,7 @@ function PdfThumbnail({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl bg-white relative group ${onClick ? 'cursor-pointer' : 'cursor-default'} ${className}`}
+      className={`media-frame overflow-hidden rounded-xl bg-white relative group ${onClick ? 'cursor-pointer' : 'cursor-default'} ${className}`}
       onClick={onClick}
     >
       <canvas
@@ -141,7 +141,7 @@ function MediaThumbnail({
     const label = media.ext === 'pptx' || media.ext === 'ppt' ? 'PPTX' : media.ext.toUpperCase();
     return (
       <div
-        className={`overflow-hidden rounded-xl bg-muted/20 border border-border/40 relative cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-muted/40 transition-colors ${className}`}
+        className={`media-frame overflow-hidden rounded-xl bg-muted/20 relative cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-muted/40 transition-colors ${className}`}
         onClick={onClick}
       >
         <DocIcon className="w-8 h-8 text-muted-foreground/70" />
@@ -153,7 +153,7 @@ function MediaThumbnail({
 
   if (media.type === 'image') {
     return (
-      <div className={`overflow-hidden rounded-xl bg-muted/30 relative cursor-zoom-in ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 relative cursor-zoom-in ${className}`} onClick={onClick}>
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-muted-foreground/10 rounded-xl" />}
         <img
           src={media.url}
@@ -168,7 +168,7 @@ function MediaThumbnail({
 
   if (media.type === 'video') {
     return (
-      <div className={`overflow-hidden rounded-xl bg-muted/30 relative cursor-pointer ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 relative cursor-pointer ${className}`} onClick={onClick}>
         <video src={media.url} preload="metadata" className="w-full h-full object-cover" muted />
         <div className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors">
           <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg">

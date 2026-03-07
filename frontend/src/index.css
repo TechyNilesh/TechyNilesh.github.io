@@ -156,6 +156,20 @@
   box-shadow: 0 0 30px hsl(var(--primary) / 0.15);
 }
 
+.media-frame {
+  border: 1px solid hsl(var(--border) / 0.9);
+  box-shadow:
+    0 0 0 1px hsl(var(--background) / 0.6) inset,
+    0 14px 28px hsl(220 40% 2% / 0.08);
+}
+
+.dark .media-frame {
+  border-color: hsl(var(--border) / 1);
+  box-shadow:
+    0 0 0 1px hsl(var(--foreground) / 0.04) inset,
+    0 18px 34px hsl(220 60% 2% / 0.35);
+}
+
 /* Link hover effect */
 .elegant-link {
   position: relative;

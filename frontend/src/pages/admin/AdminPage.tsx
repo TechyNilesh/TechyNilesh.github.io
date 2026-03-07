@@ -49,6 +49,24 @@ const mediaTypeOptions = [
   { label: 'Presentation', value: 'presentation' },
 ];
 
+const projectUploadConfig = {
+  accept: 'image/*,.pdf,.ppt,.pptx',
+  supportedText: 'PNG, JPG, JPEG, WEBP, GIF, SVG, PDF, PPT, PPTX',
+  extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'pdf', 'ppt', 'pptx'],
+};
+
+const publicationUploadConfig = {
+  accept: 'image/*,.pdf,.ppt,.pptx,.bib',
+  supportedText: 'PNG, JPG, JPEG, WEBP, GIF, SVG, PDF, PPT, PPTX, BIB',
+  extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'pdf', 'ppt', 'pptx', 'bib'],
+};
+
+const mediaUploadConfig = {
+  accept: 'image/*,.pdf,.ppt,.pptx,.mp4,.webm',
+  supportedText: 'PNG, JPG, JPEG, WEBP, GIF, SVG, PDF, PPT, PPTX, MP4, WEBM',
+  extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'pdf', 'ppt', 'pptx', 'mp4', 'webm'],
+};
+
 type TabId = typeof tabs[number]['id'];
 
 function isTabId(value: string): value is TabId {
@@ -332,6 +350,7 @@ export default function AdminPage() {
                 apiPath="/api/publications"
                 entityType="publication"
                 sortable
+                uploadConfig={publicationUploadConfig}
                 getLabel={(item) => `${item.title || 'Untitled'} (${item.year})`}
                 emptyItem={{ title: '', authors: [], venue: '', year: 2024, date: '', abstract: '', keywords: [], doi: '', paper_link: '', type: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
@@ -367,6 +386,7 @@ export default function AdminPage() {
                 apiPath="/api/projects"
                 entityType="project"
                 sortable
+                uploadConfig={projectUploadConfig}
                 getLabel={(item) => item.title || 'Untitled'}
                 emptyItem={{ title: '', type: '', subtitle: '', description: '', tags: [], link: '', github_url: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
@@ -395,6 +415,7 @@ export default function AdminPage() {
                 apiPath="/api/media"
                 entityType="media"
                 sortable
+                uploadConfig={mediaUploadConfig}
                 getLabel={(item) => `${item.title || 'Untitled'}${item.date ? ` — ${item.date}` : ''}`}
                 emptyItem={{ title: '', type: '', date: '', description: '', source: '', tags: [], links: [], slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (

@@ -18,13 +18,18 @@ function normalizeValue(value: unknown): unknown {
   return value;
 }
 
-export default function CrudWithImagesTab<T extends { id: number; slug: string; images: ImageData[]; sort_order?: number }>({ apiPath, entityType, renderForm, emptyItem, getLabel, sortable = false }: {
+export default function CrudWithImagesTab<T extends { id: number; slug: string; images: ImageData[]; sort_order?: number }>({ apiPath, entityType, renderForm, emptyItem, getLabel, sortable = false, uploadConfig }: {
   apiPath: string;
   entityType: string;
   renderForm: (item: T, update: (partial: Partial<T>) => void, fieldErrors: { slug?: string }) => React.ReactNode;
   emptyItem: Omit<T, 'id' | 'images'>;
   getLabel?: (item: T) => string;
   sortable?: boolean;
+  uploadConfig?: {
+    accept: string;
+    supportedText: string;
+    extensions: string[];
+  };
 }) {
   const [items, setItems] = useState<T[]>([]);
   const [msg, setMsg] = useState('');
@@ -233,6 +238,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
             {renderForm(editItem, updateEdit, fieldErrors)}
             <ImageManager entityType={entityType} entitySlug={editItem.slug}
               images={editItem.images || []} onRefresh={refreshEditImages}
+              uploadConfig={uploadConfig}
               onMissingSlug={() => {
                 setFieldErrors({ slug: 'Please enter a slug before uploading media' });
                 setMsg('Please enter a slug before uploading media');
