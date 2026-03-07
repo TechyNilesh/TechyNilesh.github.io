@@ -254,7 +254,7 @@ export default function AdminPage() {
                 <Menu className="w-5 h-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-semibold text-foreground truncate leading-tight">
+                <h1 className="text-lg font-semibold text-foreground truncate leading-tight">
                   {tabs.find((t) => t.id === activeTab)?.label}
                 </h1>
                 <p className="text-xs text-muted-foreground truncate leading-tight hidden sm:block">
