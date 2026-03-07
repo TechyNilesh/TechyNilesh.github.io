@@ -29,7 +29,6 @@ assetRoutes.get('/*', async (c) => {
 
   const headers = new Headers();
   object.writeHttpMetadata(headers);
-  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
 
   // Ensure correct Content-Type based on extension
   const ext = key.split('.').pop()?.toLowerCase() || '';
@@ -38,6 +37,10 @@ assetRoutes.get('/*', async (c) => {
   }
   // Force inline display instead of download
   headers.set('Content-Disposition', 'inline');
+
+  // Images/videos cache long, documents cache short (allows re-upload fixes)
+  const isMedia = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'mp4', 'webm'].includes(ext);
+  headers.set('Cache-Control', isMedia ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
 
   return new Response(object.body, { headers });
 });
