@@ -257,7 +257,7 @@ export default function AdminPage() {
                 <h1 className="text-base sm:text-lg font-semibold text-foreground truncate leading-tight">
                   {tabs.find((t) => t.id === activeTab)?.label}
                 </h1>
-                <p className="text-[11px] sm:text-xs text-muted-foreground truncate leading-tight">
+                <p className="text-xs text-muted-foreground truncate leading-tight hidden sm:block">
                   {tabs.find((t) => t.id === activeTab)?.sub}
                 </p>
               </div>
