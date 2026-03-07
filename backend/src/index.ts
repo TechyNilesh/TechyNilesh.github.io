@@ -14,6 +14,7 @@ import { certificationRoutes } from './routes/certifications.ts';
 import { uploadRoutes } from './routes/upload.ts';
 import { assetRoutes } from './routes/assets.ts';
 import { imageRoutes } from './routes/images.ts';
+import { blogRoutes } from './routes/blog.ts';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -82,6 +83,7 @@ app.route('/api/certifications', certificationRoutes);
 app.route('/api/upload', uploadRoutes);
 app.route('/api/assets', assetRoutes);
 app.route('/api/images', imageRoutes);
+app.route('/api/blog', blogRoutes);
 
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
 
