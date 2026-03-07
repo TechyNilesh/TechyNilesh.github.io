@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Save, Plus, X, Upload } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Save, Plus, X, Upload, GripVertical } from 'lucide-react';
 import { API } from '../../../lib/api';
 import type { ProfileData } from '../types';
 import { useHeaderAction } from '../AdminPage';
@@ -53,6 +53,15 @@ export default function ProfileTab() {
     const updated = data.social_links.map((l, idx) => idx === i ? { ...l, [field]: value } : l);
     setData({ ...data, social_links: updated });
   };
+  const dragSocialIdx = useRef<number | null>(null);
+  const handleSocialDrop = (targetIdx: number) => {
+    if (dragSocialIdx.current === null || dragSocialIdx.current === targetIdx) return;
+    const reordered = [...data.social_links];
+    const [moved] = reordered.splice(dragSocialIdx.current, 1);
+    reordered.splice(targetIdx, 0, moved);
+    setData({ ...data, social_links: reordered });
+    dragSocialIdx.current = null;
+  };
 
   const addParagraph = () => setData({ ...data, about_paragraphs: [...(data.about_paragraphs || []), ''] });
   const removeParagraph = (i: number) => setData({ ...data, about_paragraphs: data.about_paragraphs.filter((_, idx) => idx !== i) });
@@ -90,7 +99,14 @@ export default function ProfileTab() {
         <p className="text-xs text-muted-foreground/60 mb-3">Platforms: linkedin, github, scholar, x, email</p>
         <div className="space-y-2">
           {(data.social_links || []).map((link, i) => (
-            <div key={i} className="flex items-center gap-2">
+            <div key={i} className="flex items-center gap-2"
+              draggable
+              onDragStart={() => { dragSocialIdx.current = i; }}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => handleSocialDrop(i)}>
+              <span className="text-muted-foreground/50 cursor-grab active:cursor-grabbing shrink-0">
+                <GripVertical className="w-4 h-4" />
+              </span>
               <input className="w-28 px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
                 placeholder="Platform" value={link.platform} onChange={(e) => updateSocialLink(i, 'platform', e.target.value)} />
               <input className="flex-1 px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
