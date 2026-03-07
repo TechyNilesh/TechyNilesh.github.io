@@ -21,7 +21,7 @@ function normalizeValue(value: unknown): unknown {
 export default function CrudWithImagesTab<T extends { id: number; slug: string; images: ImageData[] }>({ apiPath, entityType, renderForm, emptyItem, getLabel }: {
   apiPath: string;
   entityType: string;
-  renderForm: (item: T, update: (partial: Partial<T>) => void) => React.ReactNode;
+  renderForm: (item: T, update: (partial: Partial<T>) => void, fieldErrors: { slug?: string }) => React.ReactNode;
   emptyItem: Omit<T, 'id' | 'images'>;
   getLabel?: (item: T) => string;
 }) {
@@ -30,6 +30,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
   const [editItem, setEditItem] = useState<T | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [isNew, setIsNew] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{ slug?: string }>({});
   const setHeaderAction = useHeaderAction();
 
   const load = useCallback(() => {
@@ -44,6 +45,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
     setIsNew(true);
     setModalOpen(true);
     setMsg('');
+    setFieldErrors({});
   };
 
   // Register header action
@@ -66,6 +68,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
     setIsNew(false);
     setModalOpen(true);
     setMsg('');
+    setFieldErrors({});
   };
 
   const saveItem = async () => {
@@ -79,6 +82,12 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
           setMsg('Add some values before saving');
           return;
         }
+      }
+
+      if (!String(rest.slug ?? '').trim()) {
+        setFieldErrors({ slug: 'Slug is required' });
+        setMsg('Please enter a slug');
+        return;
       }
 
       if (isNew) {
@@ -103,16 +112,22 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
   };
 
   const updateEdit = (partial: Partial<T>) => {
-    if (editItem) setEditItem({ ...editItem, ...partial });
+    if (editItem) {
+      const nextItem = { ...editItem, ...partial };
+      setEditItem(nextItem);
+      if ('slug' in partial) {
+        setFieldErrors((prev) => ({ ...prev, slug: String(nextItem.slug ?? '').trim() ? undefined : prev.slug }));
+      }
+    }
   };
 
   const refreshEditImages = () => {
     load();
     if (editItem) {
-      API.get<T[]>(apiPath).then((freshItems) => {
-        const fresh = freshItems.find((i) => i.id === editItem.id);
-        if (fresh) setEditItem({ ...editItem, images: fresh.images });
-      });
+      API.get<ImageData[]>(`/api/images?entity_type=${encodeURIComponent(entityType)}&entity_slug=${encodeURIComponent(editItem.slug)}`)
+        .then((freshImages) => {
+          setEditItem({ ...editItem, images: freshImages });
+        });
     }
   };
 
@@ -155,15 +170,13 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
         title={isNew ? 'New Item' : 'Edit Item'}>
         {editItem && (
           <div className="space-y-4">
-            {renderForm(editItem, updateEdit)}
-            {isNew ? (
-              <div className="mt-3 p-3 bg-muted/30 rounded border border-border text-xs text-muted-foreground">
-                Save this item first, then upload media.
-              </div>
-            ) : (
-              <ImageManager entityType={entityType} entitySlug={editItem.slug}
-                images={editItem.images || []} onRefresh={refreshEditImages} />
-            )}
+            {renderForm(editItem, updateEdit, fieldErrors)}
+            <ImageManager entityType={entityType} entitySlug={editItem.slug}
+              images={editItem.images || []} onRefresh={refreshEditImages}
+              onMissingSlug={() => {
+                setFieldErrors({ slug: 'Please enter a slug before uploading media' });
+                setMsg('Please enter a slug before uploading media');
+              }} />
             <div className="flex items-center justify-between pt-4 border-t border-border/50">
               {isNew ? <div /> : (
                 <button onClick={() => { remove(editItem.id); }}

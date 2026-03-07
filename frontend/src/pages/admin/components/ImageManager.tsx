@@ -13,8 +13,8 @@ function toPathSegment(value: string): string {
     .replace(/^-|-$/g, '');
 }
 
-export default function ImageManager({ entityType, entitySlug, images, onRefresh }: {
-  entityType: string; entitySlug: string; images: ImageData[]; onRefresh: () => void;
+export default function ImageManager({ entityType, entitySlug, images, onRefresh, onMissingSlug }: {
+  entityType: string; entitySlug: string; images: ImageData[]; onRefresh: () => void; onMissingSlug?: () => void;
 }) {
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState('');
@@ -26,7 +26,8 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
     const safeEntityType = toPathSegment(entityType);
     const safeEntitySlug = toPathSegment(entitySlug);
     if (!safeEntityType || !safeEntitySlug) {
-      setMsg('Save a valid slug before uploading images');
+      setMsg('Please enter a slug before uploading images');
+      onMissingSlug?.();
       return;
     }
     setUploading(true);

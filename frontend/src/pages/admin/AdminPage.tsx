@@ -9,6 +9,7 @@ import CrudTab from './components/CrudTab';
 import CrudWithImagesTab from './components/CrudWithImagesTab';
 import Field from './components/Field';
 import LinksEditor from './components/LinksEditor';
+import FlexibleDateField from './components/FlexibleDateField';
 
 // Context so child tabs can render action buttons into the header
 type HeaderActionSetter = (node: React.ReactNode) => void;
@@ -28,7 +29,35 @@ const tabs = [
   { id: 'resume', label: 'Resume', sub: 'CV upload & management', icon: FileText },
 ] as const;
 
+const projectTypeOptions = [
+  { label: 'Product', value: 'product' },
+  { label: 'Open Source', value: 'opensource' },
+];
+
+const publicationTypeOptions = [
+  { label: 'Conference', value: 'conference' },
+  { label: 'Journal', value: 'journal' },
+  { label: 'Book Chapter', value: 'book-chapter' },
+  { label: 'Patent', value: 'patent' },
+  { label: 'Book', value: 'book' },
+];
+
+const mediaTypeOptions = [
+  { label: 'News', value: 'news' },
+  { label: 'Poster', value: 'poster' },
+  { label: 'Presentation', value: 'presentation' },
+];
+
 type TabId = typeof tabs[number]['id'];
+
+function slugify(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
 // ── Login Screen ──
 function LoginScreen({ onLogin }: { onLogin: () => void }) {
@@ -275,10 +304,10 @@ export default function AdminPage() {
                 entityType="publication"
                 getLabel={(item) => `${item.title || 'Untitled'} (${item.year})`}
                 emptyItem={{ title: '', authors: [], venue: '', year: 2024, date: '', abstract: '', keywords: [], doi: '', paper_link: '', type: '', slug: '' }}
-                renderForm={(item, update) => (
+                renderForm={(item, update, fieldErrors) => (
                   <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2">
-                      <Field label="Title" value={item.title} onChange={(v) => update({ title: v })} />
+                      <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
                     </div>
                     <div className="col-span-2">
                       <Field label="Authors (comma separated)" value={(item.authors || []).join(', ')}
@@ -286,11 +315,11 @@ export default function AdminPage() {
                     </div>
                     <Field label="Venue" value={item.venue} onChange={(v) => update({ venue: v })} />
                     <Field label="Year" value={String(item.year)} onChange={(v) => update({ year: Number(v) })} type="number" />
-                    <Field label="Date" value={item.date ?? ''} onChange={(v) => update({ date: v })} />
-                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} />
+                    <FlexibleDateField label="Date" value={item.date ?? ''} onChange={(v) => update({ date: v })} />
+                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} options={publicationTypeOptions} />
                     <Field label="DOI" value={item.doi ?? ''} onChange={(v) => update({ doi: v })} />
                     <Field label="Paper Link" value={item.paper_link ?? ''} onChange={(v) => update({ paper_link: v })} />
-                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: v })} />
+                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
                     <div className="col-span-2">
                       <Field label="Keywords (comma separated)" value={(item.keywords || []).join(', ')}
                         onChange={(v) => update({ keywords: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
@@ -309,12 +338,12 @@ export default function AdminPage() {
                 entityType="project"
                 getLabel={(item) => item.title || 'Untitled'}
                 emptyItem={{ title: '', type: '', subtitle: '', description: '', tags: [], link: '', github_url: '', slug: '', sort_order: 0 }}
-                renderForm={(item, update) => (
+                renderForm={(item, update, fieldErrors) => (
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label="Title" value={item.title} onChange={(v) => update({ title: v })} />
-                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} />
+                    <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
+                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} options={projectTypeOptions} />
                     <Field label="Subtitle" value={item.subtitle ?? ''} onChange={(v) => update({ subtitle: v })} />
-                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: v })} />
+                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
                     <Field label="Link" value={item.link ?? ''} onChange={(v) => update({ link: v })} />
                     <Field label="GitHub URL" value={item.github_url ?? ''} onChange={(v) => update({ github_url: v })} />
                     <div className="col-span-2">
@@ -336,13 +365,13 @@ export default function AdminPage() {
                 entityType="media"
                 getLabel={(item) => `${item.title || 'Untitled'}${item.date ? ` — ${item.date}` : ''}`}
                 emptyItem={{ title: '', type: '', date: '', description: '', source: '', tags: [], links: [], slug: '', sort_order: 0 }}
-                renderForm={(item, update) => (
+                renderForm={(item, update, fieldErrors) => (
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label="Title" value={item.title} onChange={(v) => update({ title: v })} />
-                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} />
-                    <Field label="Date" value={item.date ?? ''} onChange={(v) => update({ date: v })} />
+                    <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
+                    <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} options={mediaTypeOptions} />
+                    <FlexibleDateField label="Date" value={item.date ?? ''} onChange={(v) => update({ date: v })} />
                     <Field label="Source" value={item.source ?? ''} onChange={(v) => update({ source: v })} />
-                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: v })} />
+                    <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
                     <div className="col-span-2">
                       <Field label="Tags (comma separated)" value={(item.tags || []).join(', ')}
                         onChange={(v) => update({ tags: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
