@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Upload, X, FileImage } from 'lucide-react';
+import { Upload, X, FileImage, FileText, Presentation, File } from 'lucide-react';
 import { API } from '../../../lib/api';
 import type { ImageData } from '../types';
 import StatusMsg from './StatusMsg';
@@ -141,15 +141,32 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
         }`}>
         {images.length > 0 ? (
           <div className="flex flex-wrap gap-2 justify-center">
-            {images.map((img) => (
-              <div key={img.id} className="relative group w-20 h-20">
-                <img src={API.assetUrl(img.r2_key)} alt={img.alt} className="w-full h-full object-cover rounded" />
-                <button onClick={() => handleDelete(img)}
-                  className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
+            {images.map((img) => {
+              const ext = (img.r2_key.split('.').pop() || '').toLowerCase();
+              const isImage = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(ext);
+              const isPdf = ext === 'pdf';
+              const isPpt = ['ppt', 'pptx'].includes(ext);
+              const isBib = ext === 'bib';
+              const IconComponent = isPdf ? FileText : isPpt ? Presentation : isBib ? FileText : File;
+              const label = ext.toUpperCase();
+
+              return (
+                <div key={img.id} className="relative group w-20 h-20">
+                  {isImage ? (
+                    <img src={API.assetUrl(img.r2_key)} alt={img.alt} className="w-full h-full object-cover rounded border border-border/50" />
+                  ) : (
+                    <div className="w-full h-full rounded border border-border/50 bg-muted/40 flex flex-col items-center justify-center gap-1">
+                      <IconComponent className="w-6 h-6 text-muted-foreground/70" />
+                      <span className="text-[9px] text-muted-foreground/60 font-medium uppercase">{label}</span>
+                    </div>
+                  )}
+                  <button onClick={() => handleDelete(img)}
+                    className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         ) : null}
         <p className="text-xs text-muted-foreground/60 mt-2">
