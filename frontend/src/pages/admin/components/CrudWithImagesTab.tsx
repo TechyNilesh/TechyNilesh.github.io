@@ -7,6 +7,17 @@ import Modal from './Modal';
 import StatusMsg from './StatusMsg';
 import ImageManager from './ImageManager';
 
+function normalizeValue(value: unknown): unknown {
+  if (typeof value === 'string') return value.trim();
+  if (Array.isArray(value)) return value.map(normalizeValue);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, nested]) => [key, normalizeValue(nested)])
+    );
+  }
+  return value;
+}
+
 export default function CrudWithImagesTab<T extends { id: number; slug: string; images: ImageData[] }>({ apiPath, entityType, renderForm, emptyItem, getLabel }: {
   apiPath: string;
   entityType: string;
@@ -27,16 +38,12 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
 
   useEffect(() => { load(); }, [load]);
 
-  const openAdd = async () => {
-    try {
-      const res = await API.post<{ id: number }>(apiPath, emptyItem);
-      const newItem = { ...emptyItem, id: res.id, images: [] } as unknown as T;
-      setEditItem(newItem);
-      setIsNew(true);
-      setModalOpen(true);
-      setMsg('');
-      load();
-    } catch { setMsg('Error adding'); }
+  const openAdd = () => {
+    const newItem = { ...emptyItem, id: 0, images: [] } as unknown as T;
+    setEditItem(newItem);
+    setIsNew(true);
+    setModalOpen(true);
+    setMsg('');
   };
 
   // Register header action
@@ -65,9 +72,23 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
     if (!editItem) return;
     try {
       const { images, ...rest } = editItem;
-      await API.put(`${apiPath}/${editItem.id}`, rest);
+      if (isNew) {
+        const current = normalizeValue({ ...rest, id: 0 });
+        const initial = normalizeValue({ ...emptyItem, id: 0 });
+        if (JSON.stringify(current) === JSON.stringify(initial)) {
+          setMsg('Add some values before saving');
+          return;
+        }
+      }
+
+      if (isNew) {
+        await API.post(apiPath, rest);
+      } else {
+        await API.put(`${apiPath}/${editItem.id}`, rest);
+      }
       setMsg('Saved');
       setModalOpen(false);
+      setIsNew(false);
       load();
     } catch { setMsg('Error saving'); }
   };
@@ -135,13 +156,21 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
         {editItem && (
           <div className="space-y-4">
             {renderForm(editItem, updateEdit)}
-            <ImageManager entityType={entityType} entitySlug={editItem.slug}
-              images={editItem.images || []} onRefresh={refreshEditImages} />
+            {isNew ? (
+              <div className="mt-3 p-3 bg-muted/30 rounded border border-border text-xs text-muted-foreground">
+                Save this item first, then upload media.
+              </div>
+            ) : (
+              <ImageManager entityType={entityType} entitySlug={editItem.slug}
+                images={editItem.images || []} onRefresh={refreshEditImages} />
+            )}
             <div className="flex items-center justify-between pt-4 border-t border-border/50">
-              <button onClick={() => { remove(editItem.id); }}
-                className="flex items-center gap-2 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-lg">
-                <Trash2 className="w-4 h-4" /> Delete
-              </button>
+              {isNew ? <div /> : (
+                <button onClick={() => { remove(editItem.id); }}
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-lg">
+                  <Trash2 className="w-4 h-4" /> Delete
+                </button>
+              )}
               <div className="flex gap-2">
                 <button onClick={() => setModalOpen(false)}
                   className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/50">

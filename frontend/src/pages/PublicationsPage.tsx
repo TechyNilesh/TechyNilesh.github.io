@@ -303,8 +303,9 @@ export default function PublicationsPage() {
             const isExpanded = expandedIndex === index;
             const allMedia = pub.images.map(r2ToMedia);
             const bibMedia = allMedia.find(m => m.ext === 'bib');
-            const lightboxMedia = allMedia.filter(m => m.type !== 'document');
-            const hasMedia = allMedia.length > 0;
+            const previewMedia = allMedia.filter(m => m.ext !== 'bib');
+            const lightboxMedia = previewMedia.filter(m => m.type !== 'document');
+            const hasMedia = previewMedia.length > 0;
 
             const openInLightbox = (media: MediaItem) => {
               if (media.type === 'document') {
@@ -336,15 +337,15 @@ export default function PublicationsPage() {
                   </button>
 
                   {/* Media thumbnails */}
-                  {hasMedia && allMedia.length === 1 && (
+                  {hasMedia && previewMedia.length === 1 && (
                     <div className="mt-4">
-                      <MediaThumbnail media={allMedia[0]} title={pub.title} className="w-full sm:w-64 h-48" onClick={() => openInLightbox(allMedia[0])} />
+                      <MediaThumbnail media={previewMedia[0]} title={pub.title} className="w-full sm:w-64 h-48" onClick={() => openInLightbox(previewMedia[0])} />
                     </div>
                   )}
 
-                  {hasMedia && allMedia.length > 1 && (
+                  {hasMedia && previewMedia.length > 1 && (
                     <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent mt-4">
-                      {allMedia.map((media, i) => (
+                      {previewMedia.map((media, i) => (
                         <MediaThumbnail key={i} media={media} title={`${pub.title} ${i + 1}`} className="shrink-0 w-52 h-40" onClick={() => openInLightbox(media)} />
                       ))}
                     </div>
