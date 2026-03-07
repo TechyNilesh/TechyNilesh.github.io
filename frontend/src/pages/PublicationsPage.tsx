@@ -17,7 +17,7 @@ interface ImageRecord {
   entity_type: string;
   entity_slug: string;
   r2_key: string;
-  alt_text: string | null;
+  alt: string | null;
   sort_order: number;
 }
 

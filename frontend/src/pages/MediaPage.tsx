@@ -19,7 +19,7 @@ interface MediaItemData {
   description: string;
   source: string | null;
   tags: string[];
-  links: { text: string; url: string }[];
+  links: { label: string; url: string }[];
   slug: string;
   images: ImageRecord[];
 }
@@ -158,7 +158,7 @@ function MediaCard({ item, onOpenMedia }: { item: MediaItemData; onOpenMedia: (s
               <div className="flex flex-wrap items-center gap-4">
                 {item.links.map((link, i) => (
                   <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                    <ExternalLink className="w-3 h-3" /> {link.text}
+                    <ExternalLink className="w-3 h-3" /> {link.label}
                   </a>
                 ))}
               </div>

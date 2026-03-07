@@ -331,8 +331,9 @@ export default function AdminPage() {
               <CrudWithImagesTab<PublicationData>
                 apiPath="/api/publications"
                 entityType="publication"
+                sortable
                 getLabel={(item) => `${item.title || 'Untitled'} (${item.year})`}
-                emptyItem={{ title: '', authors: [], venue: '', year: 2024, date: '', abstract: '', keywords: [], doi: '', paper_link: '', type: '', slug: '' }}
+                emptyItem={{ title: '', authors: [], venue: '', year: 2024, date: '', abstract: '', keywords: [], doi: '', paper_link: '', type: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
                   <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2">

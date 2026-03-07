@@ -4,7 +4,7 @@ import type { Env } from '../types.ts';
 export const publicationRoutes = new Hono<{ Bindings: Env }>();
 
 publicationRoutes.get('/', async (c) => {
-  const { results } = await c.env.DB.prepare('SELECT * FROM publications ORDER BY year DESC, id DESC').all();
+  const { results } = await c.env.DB.prepare('SELECT * FROM publications ORDER BY sort_order, year DESC, id DESC').all();
 
   const pubsWithImages = await Promise.all(results.map(async (pub) => {
     const { results: imgs } = await c.env.DB.prepare(
@@ -43,10 +43,10 @@ publicationRoutes.post('/', async (c) => {
   const slug = body.slug || `pub-${Date.now()}`;
   const type = body.type || 'conference';
   const result = await c.env.DB.prepare(`
-    INSERT INTO publications (title, authors, venue, year, date, abstract, keywords, doi, paper_link, type, slug)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO publications (title, authors, venue, year, date, abstract, keywords, doi, paper_link, type, slug, sort_order)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(body.title || 'Untitled', JSON.stringify(body.authors || []), body.venue || '', body.year || new Date().getFullYear(), body.date || '',
-    body.abstract || '', JSON.stringify(body.keywords || []), body.doi || '', body.paper_link || '', type, slug).run();
+    body.abstract || '', JSON.stringify(body.keywords || []), body.doi || '', body.paper_link || '', type, slug, body.sort_order ?? 0).run();
   return c.json({ id: result.meta.last_row_id }, 201);
 });
 
@@ -58,9 +58,9 @@ publicationRoutes.put('/:id', async (c) => {
 
   await c.env.DB.prepare(`
     UPDATE publications SET title = ?, authors = ?, venue = ?, year = ?, date = ?,
-    abstract = ?, keywords = ?, doi = ?, paper_link = ?, type = ?, slug = ? WHERE id = ?
+    abstract = ?, keywords = ?, doi = ?, paper_link = ?, type = ?, slug = ?, sort_order = ? WHERE id = ?
   `).bind(body.title, JSON.stringify(body.authors), body.venue, body.year, body.date,
-    body.abstract, JSON.stringify(body.keywords), body.doi, body.paper_link, body.type, body.slug, id).run();
+    body.abstract, JSON.stringify(body.keywords), body.doi, body.paper_link, body.type, body.slug, body.sort_order ?? 0, id).run();
 
   if (existing.slug !== body.slug) {
     await c.env.DB.prepare(`

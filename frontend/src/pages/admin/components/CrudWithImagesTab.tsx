@@ -244,16 +244,10 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
                   <Trash2 className="w-4 h-4" /> Delete
                 </button>
               )}
-              <div className="flex gap-2">
-                <button onClick={handleClose}
-                  className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/50">
-                  Cancel
-                </button>
-                <button onClick={saveItem}
-                  className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-sm font-medium">
-                  <Save className="w-4 h-4" /> Save
-                </button>
-              </div>
+              <button onClick={saveItem}
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-sm font-medium">
+                <Save className="w-4 h-4" /> Save
+              </button>
             </div>
           </div>
         )}

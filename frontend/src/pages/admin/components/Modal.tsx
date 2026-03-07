@@ -15,8 +15,7 @@ export default function Modal({ open, onClose, title, children }: {
   if (!open) return null;
 
   return (
-    <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
-      onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}>
+    <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div className="bg-card border border-border rounded-lg shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col mx-4">
         <div className="flex items-center justify-between px-5 py-4 border-b border-border/50">
           <h3 className="text-lg font-semibold text-foreground">{title}</h3>

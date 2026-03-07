@@ -33,7 +33,7 @@ export interface CertificationData {
 export interface PublicationData {
   id: number; title: string; authors: string[]; venue: string; year: number;
   date: string; abstract: string; keywords: string[]; doi: string;
-  paper_link: string; type: string; slug: string; images: ImageData[];
+  paper_link: string; type: string; slug: string; sort_order: number; images: ImageData[];
 }
 
 export interface ProjectData {
