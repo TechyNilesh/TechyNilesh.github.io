@@ -11,6 +11,7 @@ export default function ProfileTab() {
   const [msg, setMsg] = useState('');
   const [imgFile, setImgFile] = useState<File | null>(null);
   const setHeaderAction = useHeaderAction();
+  const dragSocialIdx = useRef<number | null>(null);
 
   useEffect(() => { API.get<ProfileData>('/api/profile').then(setData); }, []);
 
@@ -53,7 +54,6 @@ export default function ProfileTab() {
     const updated = data.social_links.map((l, idx) => idx === i ? { ...l, [field]: value } : l);
     setData({ ...data, social_links: updated });
   };
-  const dragSocialIdx = useRef<number | null>(null);
   const handleSocialDrop = (targetIdx: number) => {
     if (dragSocialIdx.current === null || dragSocialIdx.current === targetIdx) return;
     const reordered = [...data.social_links];
