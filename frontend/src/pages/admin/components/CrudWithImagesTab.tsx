@@ -60,12 +60,12 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
   // Register header action
   useEffect(() => {
     setHeaderAction(
-      <div className="flex items-center gap-3">
-        <span className="text-sm text-muted-foreground">{items.length} item{items.length !== 1 ? 's' : ''}</span>
+      <div className="flex items-center gap-2">
+        <span className="text-xs text-muted-foreground">{items.length}</span>
         <StatusMsg msg={msg} />
         <button onClick={openAdd}
-          className="flex items-center gap-2 px-3 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-sm font-medium">
-          <Plus className="w-4 h-4" /> Add New
+          className="flex items-center gap-1.5 px-2.5 py-1.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-xs font-medium whitespace-nowrap">
+          <Plus className="w-3.5 h-3.5" /> Add
         </button>
       </div>
     );

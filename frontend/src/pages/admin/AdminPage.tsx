@@ -249,17 +249,18 @@ export default function AdminPage() {
         <main className="flex-1 min-w-0 flex flex-col">
           {/* Header bar */}
           <div className="shrink-0 px-4 sm:px-6 border-b border-border/50 flex items-center justify-between h-14 gap-2">
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button onClick={() => setSidebarOpen(true)} className="p-1.5 -ml-1 text-muted-foreground hover:text-foreground lg:hidden shrink-0">
                 <Menu className="w-5 h-5" />
               </button>
-              <h1 className="text-lg font-semibold text-foreground truncate">
-                {tabs.find((t) => t.id === activeTab)?.label}
-              </h1>
-              <span className="text-muted-foreground/30 hidden sm:inline">|</span>
-              <span className="text-sm text-muted-foreground hidden sm:inline truncate">
-                {tabs.find((t) => t.id === activeTab)?.sub}
-              </span>
+              <div className="min-w-0">
+                <h1 className="text-base sm:text-lg font-semibold text-foreground truncate leading-tight">
+                  {tabs.find((t) => t.id === activeTab)?.label}
+                </h1>
+                <p className="text-[11px] sm:text-xs text-muted-foreground truncate leading-tight">
+                  {tabs.find((t) => t.id === activeTab)?.sub}
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               {headerAction}

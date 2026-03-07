@@ -35,11 +35,11 @@ export default function ProfileTab() {
   // Register header action
   useEffect(() => {
     setHeaderAction(
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <StatusMsg msg={msg} />
         <button onClick={save}
-          className="flex items-center gap-2 px-3 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-sm font-medium">
-          <Save className="w-4 h-4" /> Save Profile
+          className="flex items-center gap-1.5 px-2.5 py-1.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-xs font-medium whitespace-nowrap">
+          <Save className="w-3.5 h-3.5" /> Save
         </button>
       </div>
     );

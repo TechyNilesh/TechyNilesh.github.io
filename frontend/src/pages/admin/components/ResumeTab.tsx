@@ -32,16 +32,17 @@ export default function ResumeTab() {
   // Register header action
   useEffect(() => {
     setHeaderAction(
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
+        <span className="text-xs text-muted-foreground">{files.length}</span>
         <StatusMsg msg={msg} />
-        <label className={`flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer text-sm font-medium ${uploading ? 'bg-muted' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
-          <Upload className="w-4 h-4" /> {uploading ? 'Uploading...' : 'Upload New CV'}
+        <label className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg cursor-pointer text-xs font-medium whitespace-nowrap ${uploading ? 'bg-muted' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
+          <Upload className="w-3.5 h-3.5" /> {uploading ? 'Uploading...' : 'Upload'}
           <input type="file" accept=".pdf" className="hidden" onChange={handleUpload} disabled={uploading} />
         </label>
       </div>
     );
     return () => setHeaderAction(null);
-  }, [msg, uploading]);
+  }, [msg, uploading, files.length]);
 
   const handleDelete = async (key: string) => {
     try {
@@ -56,14 +57,13 @@ export default function ResumeTab() {
       <p className="text-sm text-muted-foreground mb-4">The latest uploaded CV (by upload date) is automatically shown on the website.</p>
       <div className="space-y-1">
         {files.map((f) => (
-          <div key={f.key} className="flex items-center justify-between px-4 py-3 rounded-lg border border-border/50 hover:border-border hover:bg-accent/30 transition-colors group">
-            <div className="text-sm">
-              <span className="font-medium text-foreground">{f.key.split('/').pop()}</span>
-              <span className="text-muted-foreground ml-3">({(f.size / 1024).toFixed(0)} KB)</span>
-              <span className="text-muted-foreground ml-3">{new Date(f.uploaded).toLocaleDateString()}</span>
+          <div key={f.key} className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-border/50 hover:border-border hover:bg-accent/30 transition-colors group">
+            <div className="min-w-0 flex-1 mr-2">
+              <p className="text-sm font-medium text-foreground truncate">{f.key.split('/').pop()}</p>
+              <p className="text-xs text-muted-foreground">{(f.size / 1024).toFixed(0)} KB · {new Date(f.uploaded).toLocaleDateString()}</p>
             </div>
             <button onClick={() => handleDelete(f.key)}
-              className="p-1.5 text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity">
+              className="p-1.5 text-muted-foreground hover:text-destructive shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
               <Trash2 className="w-4 h-4" />
             </button>
           </div>
