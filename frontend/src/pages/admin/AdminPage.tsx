@@ -1,6 +1,7 @@
 import { useState, useEffect, createContext, useContext, useCallback } from 'react';
 import { useTheme } from 'next-themes';
 import { Sun, Moon, User, Briefcase, GraduationCap, Wrench, Trophy, Award, BookOpen, FolderOpen, Radio, FileText, LogOut, Lock } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { API } from '../../lib/api';
 import type { ExperienceData, EducationData, SkillData, AchievementData, CertificationData, PublicationData, ProjectData, MediaData } from './types';
 import ProfileTab from './components/ProfileTab';
@@ -49,6 +50,10 @@ const mediaTypeOptions = [
 ];
 
 type TabId = typeof tabs[number]['id'];
+
+function isTabId(value: string): value is TabId {
+  return tabs.some((tab) => tab.id === value);
+}
 
 function slugify(value: string): string {
   return value
@@ -110,9 +115,23 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
 
 export default function AdminPage() {
   const { theme, setTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState<TabId>('profile');
+  const navigate = useNavigate();
+  const location = useLocation();
+  const initialHash = location.hash.replace(/^#/, '');
+  const [activeTab, setActiveTab] = useState<TabId>(isTabId(initialHash) ? initialHash : 'profile');
   const [headerAction, setHeaderAction] = useState<React.ReactNode>(null);
   const [authed, setAuthed] = useState<boolean | null>(null); // null = checking
+
+  useEffect(() => {
+    const hashTab = location.hash.replace(/^#/, '');
+    if (isTabId(hashTab)) {
+      setActiveTab(hashTab);
+      return;
+    }
+    if (!location.hash) {
+      setActiveTab('profile');
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     API.verifyAuth().then(setAuthed);
@@ -125,6 +144,11 @@ export default function AdminPage() {
   const handleLogout = () => {
     API.logout();
     setAuthed(false);
+  };
+
+  const handleTabChange = (tabId: TabId) => {
+    setActiveTab(tabId);
+    navigate(`/admin#${tabId}`, { replace: true });
   };
 
   // Checking auth state
@@ -157,7 +181,7 @@ export default function AdminPage() {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
-                <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+                <button key={tab.id} onClick={() => handleTabChange(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
                     isActive
                       ? 'bg-primary/10 text-primary border-r-2 border-primary font-medium'
