@@ -56,7 +56,7 @@ function MediaThumbnail({ media, title, className, onClick }: { media: MediaItem
 
   if (media.type === 'image') {
     return (
-      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 relative cursor-zoom-in ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 border border-border/50 relative cursor-zoom-in ${className}`} onClick={onClick}>
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-muted-foreground/10 rounded-xl" />}
         <img src={media.url} alt={title} loading="lazy" onLoad={() => setImgLoaded(true)} className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} />
       </div>
@@ -65,7 +65,7 @@ function MediaThumbnail({ media, title, className, onClick }: { media: MediaItem
 
   if (media.type === 'video') {
     return (
-      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 relative cursor-pointer ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl bg-muted/30 border border-border/50 relative cursor-pointer ${className}`} onClick={onClick}>
         <video src={media.url} preload="metadata" className="w-full h-full object-cover" muted />
         <div className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors">
           <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
