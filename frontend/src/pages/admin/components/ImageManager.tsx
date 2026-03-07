@@ -54,12 +54,16 @@ export default function ImageManager({ entityType, entitySlug, images, onRefresh
         const file = files[i];
         if (!isSupportedUpload(file, allowedExtensions)) continue;
         const ext = getFileExtension(file.name) || 'png';
+        const isImage = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(ext);
         const nextOrder = images.length + i + 1;
-        const key = `portfolio/images/${safeEntityType}/${safeEntitySlug}/${nextOrder}.${ext}`;
+        const safeName = isImage
+          ? `${nextOrder}.${ext}`
+          : toPathSegment(file.name.replace(/\.[^.]+$/, '')) + `.${ext}`;
+        const key = `portfolio/images/${safeEntityType}/${safeEntitySlug}/${safeName}`;
         await API.upload(file, key);
         await API.post('/api/images', {
           entity_type: entityType, entity_slug: entitySlug,
-          r2_key: key, alt: `${safeEntitySlug} image ${nextOrder}`, sort_order: nextOrder,
+          r2_key: key, alt: isImage ? `${safeEntitySlug} image ${nextOrder}` : file.name, sort_order: nextOrder,
         });
       }
       setMsg('Uploaded successfully');
