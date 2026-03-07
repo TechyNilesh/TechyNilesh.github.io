@@ -15,7 +15,7 @@ const monthNames = [
   'December',
 ];
 
-type DateMode = 'month' | 'date' | 'text';
+type DateMode = 'year' | 'month' | 'date';
 
 function pad(value: number): string {
   return String(value).padStart(2, '0');
@@ -43,6 +43,10 @@ function parseStoredDate(value: string): { mode: DateMode; inputValue: string } 
     return { mode: 'date', inputValue: trimmed };
   }
 
+  if (/^\d{4}$/.test(trimmed)) {
+    return { mode: 'year', inputValue: trimmed };
+  }
+
   if (/^\d{4}-\d{2}$/.test(trimmed)) {
     return { mode: 'month', inputValue: trimmed };
   }
@@ -59,7 +63,7 @@ function parseStoredDate(value: string): { mode: DateMode; inputValue: string } 
     return { mode: 'date', inputValue: `${dateMatch[3]}-${pad(monthIndex + 1)}-${pad(Number(dateMatch[1]))}` };
   }
 
-  return { mode: 'text', inputValue: trimmed };
+  return { mode: 'year', inputValue: trimmed.replace(/\D+/g, '').slice(0, 4) };
 }
 
 export default function FlexibleDateField({ label, value, onChange }: {
@@ -85,12 +89,18 @@ export default function FlexibleDateField({ label, value, onChange }: {
       onChange('');
       return;
     }
+
+    if (nextMode === 'year') {
+      setInputValue('');
+      onChange('');
+      return;
+    }
+
     if (nextMode === 'date') {
       setInputValue('');
       onChange('');
       return;
     }
-    setInputValue(value);
   };
 
   const handleValueChange = (nextValue: string) => {
@@ -110,7 +120,7 @@ export default function FlexibleDateField({ label, value, onChange }: {
       return;
     }
 
-    onChange(nextValue);
+    onChange(nextValue.replace(/\D+/g, '').slice(0, 4));
   };
 
   return (
@@ -118,10 +128,14 @@ export default function FlexibleDateField({ label, value, onChange }: {
       <label className="block text-xs font-medium text-muted-foreground mb-1">{label}</label>
       <div className="space-y-2">
         <select className={baseClass} value={mode} onChange={(e) => handleModeChange(e.target.value as DateMode)}>
+          <option value="year">Year Only</option>
           <option value="month">Month and Year</option>
           <option value="date">Full Date</option>
-          <option value="text">Custom Text</option>
         </select>
+
+        {mode === 'year' && (
+          <input className={baseClass} type="number" min="1900" max="9999" value={inputValue} placeholder="e.g. 2024" onChange={(e) => handleValueChange(e.target.value)} />
+        )}
 
         {mode === 'month' && (
           <input className={baseClass} type="month" value={inputValue} onChange={(e) => handleValueChange(e.target.value)} />
@@ -129,10 +143,6 @@ export default function FlexibleDateField({ label, value, onChange }: {
 
         {mode === 'date' && (
           <input className={baseClass} type="date" value={inputValue} onChange={(e) => handleValueChange(e.target.value)} />
-        )}
-
-        {mode === 'text' && (
-          <input className={baseClass} type="text" value={inputValue} placeholder="e.g. Late 2024" onChange={(e) => handleValueChange(e.target.value)} />
         )}
       </div>
     </div>
