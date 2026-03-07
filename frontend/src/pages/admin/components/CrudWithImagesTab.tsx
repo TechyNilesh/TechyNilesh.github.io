@@ -29,6 +29,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
   const [items, setItems] = useState<T[]>([]);
   const [msg, setMsg] = useState('');
   const [editItem, setEditItem] = useState<T | null>(null);
+  const [initialSnapshot, setInitialSnapshot] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [isNew, setIsNew] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ slug?: string }>({});
@@ -44,6 +45,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
   const openAdd = () => {
     const newItem = { ...emptyItem, id: 0, images: [] } as unknown as T;
     setEditItem(newItem);
+    setInitialSnapshot(JSON.stringify(normalizeValue(newItem)));
     setIsNew(true);
     setModalOpen(true);
     setMsg('');
@@ -67,6 +69,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
 
   const openEdit = (item: T) => {
     setEditItem({ ...item });
+    setInitialSnapshot(JSON.stringify(normalizeValue(item)));
     setIsNew(false);
     setModalOpen(true);
     setMsg('');
@@ -99,6 +102,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
       }
       setMsg('Saved');
       setModalOpen(false);
+      setInitialSnapshot('');
       setIsNew(false);
       load();
     } catch { setMsg('Error saving'); }
@@ -108,7 +112,10 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
     try {
       await API.del(`${apiPath}/${id}`);
       setMsg('Deleted');
-      if (editItem?.id === id) setModalOpen(false);
+      if (editItem?.id === id) {
+        setModalOpen(false);
+        setInitialSnapshot('');
+      }
       load();
     } catch { setMsg('Error deleting'); }
   };
@@ -166,6 +173,14 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
     }
   };
 
+  const isDirty = editItem ? JSON.stringify(normalizeValue(editItem)) !== initialSnapshot : false;
+
+  const handleClose = () => {
+    if (isDirty && !window.confirm('Discard unsaved changes?')) return;
+    setModalOpen(false);
+    setInitialSnapshot('');
+  };
+
   return (
     <div>
       <div className="space-y-1">
@@ -211,7 +226,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
         )}
       </div>
 
-      <Modal open={modalOpen} onClose={() => setModalOpen(false)}
+      <Modal open={modalOpen} onClose={handleClose}
         title={isNew ? 'New Item' : 'Edit Item'}>
         {editItem && (
           <div className="space-y-4">
@@ -230,7 +245,7 @@ export default function CrudWithImagesTab<T extends { id: number; slug: string; 
                 </button>
               )}
               <div className="flex gap-2">
-                <button onClick={() => setModalOpen(false)}
+                <button onClick={handleClose}
                   className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/50">
                   Cancel
                 </button>

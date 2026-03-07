@@ -15,9 +15,6 @@ export default function FlexibleDateField({ label, value, onChange }: {
         placeholder="2024 or September 2024 or 7 March 2026"
         onChange={(e) => onChange(e.target.value)}
       />
-      <p className="mt-1 text-xs text-muted-foreground/70">
-        Supported formats: `2024`, `September 2024`, `7 March 2026`
-      </p>
     </div>
   );
 }
