@@ -51,7 +51,7 @@ export default function CrudTab<T extends { id: number; sort_order?: number }>({
   useEffect(() => {
     setHeaderAction(
       <div className="flex items-center gap-2">
-        <span className="text-xs text-muted-foreground">{items.length}</span>
+        <span className="text-xs text-muted-foreground">{items.length} {items.length === 1 ? 'item' : 'items'}</span>
         <StatusMsg msg={msg} />
         <button onClick={openAdd}
           className="flex items-center gap-1.5 px-2.5 py-1.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 text-xs font-medium whitespace-nowrap">
