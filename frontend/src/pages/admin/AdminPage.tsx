@@ -238,6 +238,7 @@ export default function AdminPage() {
             {activeTab === 'experiences' && (
               <CrudTab<ExperienceData>
                 apiPath="/api/experiences"
+                sortable
                 emptyItem={{ role: '', company: '', period: '', location: '', description: '', sort_order: 0 }}
                 getLabel={(item) => `${item.role || 'Untitled'}${item.period ? ` — ${item.period}` : ''}`}
                 renderForm={(item, update) => (
@@ -258,6 +259,7 @@ export default function AdminPage() {
             {activeTab === 'education' && (
               <CrudTab<EducationData>
                 apiPath="/api/education"
+                sortable
                 emptyItem={{ degree: '', institution: '', period: '', detail: '', sort_order: 0 }}
                 getLabel={(item) => `${item.degree || 'Untitled'}${item.period ? ` — ${item.period}` : ''}`}
                 renderForm={(item, update) => (
@@ -275,6 +277,7 @@ export default function AdminPage() {
             {activeTab === 'skills' && (
               <CrudTab<SkillData>
                 apiPath="/api/skills"
+                sortable
                 emptyItem={{ category: '', items: [], sort_order: 0 }}
                 getLabel={(item) => item.category || 'Untitled'}
                 renderForm={(item, update) => (
@@ -293,6 +296,7 @@ export default function AdminPage() {
             {activeTab === 'achievements' && (
               <CrudTab<AchievementData>
                 apiPath="/api/achievements"
+                sortable
                 emptyItem={{ title: '', category: '', sort_order: 0 }}
                 getLabel={(item) => item.title || 'Untitled'}
                 renderForm={(item, update) => (
@@ -308,6 +312,7 @@ export default function AdminPage() {
             {activeTab === 'certifications' && (
               <CrudTab<CertificationData>
                 apiPath="/api/certifications"
+                sortable
                 emptyItem={{ name: '', provider: '', year: 2024, link: '', sort_order: 0 }}
                 getLabel={(item) => `${item.name || 'Untitled'} (${item.year})`}
                 renderForm={(item, update) => (
@@ -360,6 +365,7 @@ export default function AdminPage() {
               <CrudWithImagesTab<ProjectData>
                 apiPath="/api/projects"
                 entityType="project"
+                sortable
                 getLabel={(item) => item.title || 'Untitled'}
                 emptyItem={{ title: '', type: '', subtitle: '', description: '', tags: [], link: '', github_url: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
@@ -387,6 +393,7 @@ export default function AdminPage() {
               <CrudWithImagesTab<MediaData>
                 apiPath="/api/media"
                 entityType="media"
+                sortable
                 getLabel={(item) => `${item.title || 'Untitled'}${item.date ? ` — ${item.date}` : ''}`}
                 emptyItem={{ title: '', type: '', date: '', description: '', source: '', tags: [], links: [], slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
