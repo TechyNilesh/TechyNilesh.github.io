@@ -139,6 +139,7 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<TabId>(isTabId(initialHash) ? initialHash : 'profile');
   const [headerAction, setHeaderAction] = useState<React.ReactNode>(null);
   const [authed, setAuthed] = useState<boolean | null>(null); // null = checking
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     const hashTab = location.hash.replace(/^#/, '');
@@ -182,8 +183,6 @@ export default function AdminPage() {
   if (!authed) {
     return <LoginScreen onLogin={() => setAuthed(true)} />;
   }
-
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleTabChangeMobile = (tabId: TabId) => {
     handleTabChange(tabId);
