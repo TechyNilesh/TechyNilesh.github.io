@@ -73,10 +73,10 @@ export default function ProfileTab() {
   return (
     <div className="space-y-6">
       {/* Basic Info */}
-      <div className="flex items-start gap-6">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
         <div className="shrink-0 text-center">
           <img src={API.assetUrl(data.profile_image_url)} alt="Profile"
-            className="w-28 h-28 rounded-full object-cover border-2 border-border" />
+            className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-border" />
           <label className="block mt-2 text-xs text-primary cursor-pointer hover:underline">
             <Upload className="w-3 h-3 inline mr-1" />Change Photo
             <input type="file" accept="image/*" className="hidden"
@@ -84,7 +84,7 @@ export default function ProfileTab() {
           </label>
           {imgFile && <p className="text-xs text-muted-foreground mt-1">{imgFile.name}</p>}
         </div>
-        <div className="flex-1 grid grid-cols-2 gap-3">
+        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Field label="Name" value={data.name} onChange={(v) => setData({ ...data, name: v })} />
           <Field label="Title (use & to split)" value={data.title} onChange={(v) => setData({ ...data, title: v })} />
           <Field label="Location" value={data.location} onChange={(v) => setData({ ...data, location: v })} />
@@ -107,11 +107,11 @@ export default function ProfileTab() {
               <span className="text-muted-foreground/50 cursor-grab active:cursor-grabbing shrink-0">
                 <GripVertical className="w-4 h-4" />
               </span>
-              <input className="w-28 px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
+              <input className="w-20 sm:w-28 px-2 sm:px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
                 placeholder="Platform" value={link.platform} onChange={(e) => updateSocialLink(i, 'platform', e.target.value)} />
-              <input className="flex-1 px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
+              <input className="flex-1 min-w-0 px-2 sm:px-3 py-2 rounded border border-border bg-background text-foreground text-sm"
                 placeholder="URL" value={link.url} onChange={(e) => updateSocialLink(i, 'url', e.target.value)} />
-              <button onClick={() => removeSocialLink(i)} className="p-1.5 text-destructive/60 hover:text-destructive">
+              <button onClick={() => removeSocialLink(i)} className="p-1.5 text-destructive/60 hover:text-destructive shrink-0">
                 <X className="w-4 h-4" />
               </button>
             </div>

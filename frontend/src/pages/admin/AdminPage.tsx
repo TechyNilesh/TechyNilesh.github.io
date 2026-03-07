@@ -1,6 +1,6 @@
 import { useState, useEffect, createContext, useContext, useCallback } from 'react';
 import { useTheme } from 'next-themes';
-import { Sun, Moon, User, Briefcase, GraduationCap, Wrench, Trophy, Award, BookOpen, FolderOpen, Radio, FileText, LogOut, Lock } from 'lucide-react';
+import { Sun, Moon, User, Briefcase, GraduationCap, Wrench, Trophy, Award, BookOpen, FolderOpen, Radio, FileText, LogOut, Lock, Menu, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { API } from '../../lib/api';
 import type { ExperienceData, EducationData, SkillData, AchievementData, CertificationData, PublicationData, ProjectData, MediaData } from './types';
@@ -183,15 +183,32 @@ export default function AdminPage() {
     return <LoginScreen onLogin={() => setAuthed(true)} />;
   }
 
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const handleTabChangeMobile = (tabId: TabId) => {
+    handleTabChange(tabId);
+    setSidebarOpen(false);
+  };
+
   return (
     <HeaderActionContext.Provider value={setAction}>
       <div className="h-screen bg-background text-foreground flex overflow-hidden">
-        {/* Sidebar */}
-        <aside className="w-56 shrink-0 bg-card border-r border-border/50 flex flex-col h-screen">
-          <div className="px-4 h-14 shrink-0 border-b border-border/50 flex items-center gap-3">
-            <a href="/" className="font-serif text-xl text-foreground hover:text-primary transition-colors">NV</a>
-            <span className="text-muted-foreground/30">|</span>
-            <span className="text-sm font-medium text-muted-foreground tracking-wide">Admin</span>
+        {/* Mobile sidebar overlay */}
+        {sidebarOpen && (
+          <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={() => setSidebarOpen(false)} />
+        )}
+
+        {/* Sidebar — hidden on mobile, slide-in drawer */}
+        <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-border/50 flex flex-col transform transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 lg:w-56 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+          <div className="px-4 h-14 shrink-0 border-b border-border/50 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <a href="/" className="font-serif text-xl text-foreground hover:text-primary transition-colors">NV</a>
+              <span className="text-muted-foreground/30">|</span>
+              <span className="text-sm font-medium text-muted-foreground tracking-wide">Admin</span>
+            </div>
+            <button onClick={() => setSidebarOpen(false)} className="p-1.5 text-muted-foreground hover:text-foreground lg:hidden">
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
           <nav className="flex-1 py-2 overflow-y-auto">
@@ -199,7 +216,7 @@ export default function AdminPage() {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
-                <button key={tab.id} onClick={() => handleTabChange(tab.id)}
+                <button key={tab.id} onClick={() => handleTabChangeMobile(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
                     isActive
                       ? 'bg-primary/10 text-primary border-r-2 border-primary font-medium'
@@ -231,24 +248,27 @@ export default function AdminPage() {
 
         {/* Main Content */}
         <main className="flex-1 min-w-0 flex flex-col">
-          {/* Header bar — aligned with sidebar top */}
-          <div className="shrink-0 px-6 border-b border-border/50 flex items-center justify-between h-14">
-            <div className="flex items-center gap-3">
-              <h1 className="text-lg font-semibold text-foreground">
+          {/* Header bar */}
+          <div className="shrink-0 px-4 sm:px-6 border-b border-border/50 flex items-center justify-between h-14 gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <button onClick={() => setSidebarOpen(true)} className="p-1.5 -ml-1 text-muted-foreground hover:text-foreground lg:hidden shrink-0">
+                <Menu className="w-5 h-5" />
+              </button>
+              <h1 className="text-lg font-semibold text-foreground truncate">
                 {tabs.find((t) => t.id === activeTab)?.label}
               </h1>
-              <span className="text-muted-foreground/30">|</span>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+              <span className="text-sm text-muted-foreground hidden sm:inline truncate">
                 {tabs.find((t) => t.id === activeTab)?.sub}
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
               {headerAction}
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            <div className="max-w-4xl mx-auto px-6 py-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
 
             {activeTab === 'profile' && <ProfileTab />}
             {activeTab === 'resume' && <ResumeTab />}
@@ -260,12 +280,12 @@ export default function AdminPage() {
                 emptyItem={{ role: '', company: '', period: '', location: '', description: '', sort_order: 0 }}
                 getLabel={(item) => `${item.role || 'Untitled'}${item.period ? ` — ${item.period}` : ''}`}
                 renderForm={(item, update) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Role" value={item.role} onChange={(v) => update({ role: v })} />
                     <Field label="Company" value={item.company} onChange={(v) => update({ company: v })} />
                     <Field label="Period" value={item.period} onChange={(v) => update({ period: v })} />
                     <Field label="Location" value={item.location} onChange={(v) => update({ location: v })} />
-                    <div className="col-span-2">
+                    <div className="sm:sm:col-span-2">
                       <Field label="Description" value={item.description} onChange={(v) => update({ description: v })} textarea />
                     </div>
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
@@ -281,7 +301,7 @@ export default function AdminPage() {
                 emptyItem={{ degree: '', institution: '', period: '', detail: '', sort_order: 0 }}
                 getLabel={(item) => `${item.degree || 'Untitled'}${item.period ? ` — ${item.period}` : ''}`}
                 renderForm={(item, update) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Degree" value={item.degree} onChange={(v) => update({ degree: v })} />
                     <Field label="Institution" value={item.institution} onChange={(v) => update({ institution: v })} />
                     <Field label="Period" value={item.period} onChange={(v) => update({ period: v })} />
@@ -299,10 +319,10 @@ export default function AdminPage() {
                 emptyItem={{ category: '', items: [], sort_order: 0 }}
                 getLabel={(item) => item.category || 'Untitled'}
                 renderForm={(item, update) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Category" value={item.category} onChange={(v) => update({ category: v })} />
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Items (comma separated)" value={(item.items || []).join(', ')}
                         onChange={(v) => update({ items: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
                     </div>
@@ -318,7 +338,7 @@ export default function AdminPage() {
                 emptyItem={{ title: '', category: '', sort_order: 0 }}
                 getLabel={(item) => item.title || 'Untitled'}
                 renderForm={(item, update) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Title" value={item.title} onChange={(v) => update({ title: v })} />
                     <Field label="Category" value={item.category} onChange={(v) => update({ category: v })} />
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
@@ -334,7 +354,7 @@ export default function AdminPage() {
                 emptyItem={{ name: '', provider: '', year: 2024, link: '', sort_order: 0 }}
                 getLabel={(item) => `${item.name || 'Untitled'} (${item.year})`}
                 renderForm={(item, update) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Name" value={item.name} onChange={(v) => update({ name: v })} />
                     <Field label="Provider" value={item.provider} onChange={(v) => update({ provider: v })} />
                     <Field label="Year" value={String(item.year)} onChange={(v) => update({ year: Number(v) })} type="number" />
@@ -354,11 +374,11 @@ export default function AdminPage() {
                 getLabel={(item) => `${item.title || 'Untitled'} (${item.year})`}
                 emptyItem={{ title: '', authors: [], venue: '', year: 2024, date: '', abstract: '', keywords: [], doi: '', paper_link: '', type: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="col-span-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="sm:col-span-2">
                       <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Authors (comma separated)" value={(item.authors || []).join(', ')}
                         onChange={(v) => update({ authors: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
                     </div>
@@ -369,11 +389,11 @@ export default function AdminPage() {
                     <Field label="DOI" value={item.doi ?? ''} onChange={(v) => update({ doi: v })} />
                     <Field label="Paper Link" value={item.paper_link ?? ''} onChange={(v) => update({ paper_link: v })} />
                     <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Keywords (comma separated)" value={(item.keywords || []).join(', ')}
                         onChange={(v) => update({ keywords: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Abstract" value={item.abstract ?? ''} onChange={(v) => update({ abstract: v })} textarea />
                     </div>
                   </div>
@@ -390,18 +410,18 @@ export default function AdminPage() {
                 getLabel={(item) => item.title || 'Untitled'}
                 emptyItem={{ title: '', type: '', subtitle: '', description: '', tags: [], link: '', github_url: '', slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
                     <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} options={projectTypeOptions} />
                     <Field label="Subtitle" value={item.subtitle ?? ''} onChange={(v) => update({ subtitle: v })} />
                     <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
                     <Field label="Link" value={item.link ?? ''} onChange={(v) => update({ link: v })} />
                     <Field label="GitHub URL" value={item.github_url ?? ''} onChange={(v) => update({ github_url: v })} />
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Tags (comma separated)" value={(item.tags || []).join(', ')}
                         onChange={(v) => update({ tags: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Description" value={item.description ?? ''} onChange={(v) => update({ description: v })} textarea />
                     </div>
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
@@ -419,20 +439,20 @@ export default function AdminPage() {
                 getLabel={(item) => `${item.title || 'Untitled'}${item.date ? ` — ${item.date}` : ''}`}
                 emptyItem={{ title: '', type: '', date: '', description: '', source: '', tags: [], links: [], slug: '', sort_order: 0 }}
                 renderForm={(item, update, fieldErrors) => (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Field label="Title" value={item.title} onChange={(v) => update(item.slug ? { title: v } : { title: v, slug: slugify(v) })} />
                     <Field label="Type" value={item.type ?? ''} onChange={(v) => update({ type: v })} options={mediaTypeOptions} />
                     <FlexibleDateField label="Date" value={item.date ?? ''} onChange={(v) => update({ date: v })} />
                     <Field label="Source" value={item.source ?? ''} onChange={(v) => update({ source: v })} />
                     <Field label="Slug" value={item.slug} onChange={(v) => update({ slug: slugify(v) })} error={fieldErrors.slug} />
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Tags (comma separated)" value={(item.tags || []).join(', ')}
                         onChange={(v) => update({ tags: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <LinksEditor links={item.links || []} onChange={(v) => update({ links: v })} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Field label="Description" value={item.description ?? ''} onChange={(v) => update({ description: v })} textarea />
                     </div>
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
