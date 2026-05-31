@@ -120,6 +120,33 @@ export function EducationSkeleton() {
   );
 }
 
+export function AcademicServiceSkeleton() {
+  return (
+    <SkeletonWrapper>
+      <Bone className="h-4 w-full mb-6" />
+      <div className="space-y-8 pl-8">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div key={i} className="space-y-2">
+            <div className="flex items-baseline justify-between gap-4">
+              <Bone className="h-6 w-56" />
+              <Bone className="h-3 w-16" />
+            </div>
+            <Bone className="h-4 w-48" />
+          </div>
+        ))}
+      </div>
+      <div className="space-y-4 mt-10">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="space-y-2">
+            <Bone className="h-4 w-28" />
+            <Bone className="h-4 w-full" />
+          </div>
+        ))}
+      </div>
+    </SkeletonWrapper>
+  );
+}
+
 export function CertificationsSkeleton() {
   return (
     <SkeletonWrapper>

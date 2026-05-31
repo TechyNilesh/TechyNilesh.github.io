@@ -30,6 +30,15 @@ export interface CertificationData {
   sort_order: number;
 }
 
+export interface ResearchVisitData {
+  id: number; institution: string; location: string; period: string;
+  supervisor: string; supervisor_url: string; sort_order: number;
+}
+
+export interface AcademicServiceData {
+  id: number; name: string; category: string; years: string; sort_order: number;
+}
+
 export interface PublicationData {
   id: number; title: string; authors: string[]; venue: string; year: number;
   date: string; abstract: string; keywords: string[]; doi: string;

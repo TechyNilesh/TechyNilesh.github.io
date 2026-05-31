@@ -1,9 +1,9 @@
 import { useState, useEffect, createContext, useContext, useCallback } from 'react';
 import { useTheme } from 'next-themes';
-import { Sun, Moon, User, Briefcase, GraduationCap, Wrench, Trophy, Award, BookOpen, FolderOpen, Radio, FileText, LogOut, Lock, Menu, X } from 'lucide-react';
+import { Sun, Moon, User, Briefcase, GraduationCap, Wrench, Trophy, Award, BookOpen, FolderOpen, Radio, FileText, LogOut, Lock, Menu, X, MapPin, ClipboardList } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { API } from '../../lib/api';
-import type { ExperienceData, EducationData, SkillData, AchievementData, CertificationData, PublicationData, ProjectData, MediaData } from './types';
+import type { ExperienceData, EducationData, SkillData, AchievementData, CertificationData, ResearchVisitData, AcademicServiceData, PublicationData, ProjectData, MediaData } from './types';
 import ProfileTab from './components/ProfileTab';
 import ResumeTab from './components/ResumeTab';
 import CrudTab from './components/CrudTab';
@@ -21,6 +21,8 @@ const tabs = [
   { id: 'profile', label: 'Profile', sub: 'Basic info, social links & about', icon: User },
   { id: 'experiences', label: 'Experiences', sub: 'Work history & roles', icon: Briefcase },
   { id: 'education', label: 'Education', sub: 'Degrees & institutions', icon: GraduationCap },
+  { id: 'research-visits', label: 'Research Visits', sub: 'Visiting positions', icon: MapPin },
+  { id: 'academic-service', label: 'Academic Service', sub: 'Reviewer & PC member roles', icon: ClipboardList },
   { id: 'skills', label: 'Skills', sub: 'Categories & skill items', icon: Wrench },
   { id: 'achievements', label: 'Achievements', sub: 'Awards & recognitions', icon: Trophy },
   { id: 'certifications', label: 'Certifications', sub: 'Certificates & credentials', icon: Award },
@@ -41,6 +43,12 @@ const publicationTypeOptions = [
   { label: 'Book Chapter', value: 'book-chapter' },
   { label: 'Patent', value: 'patent' },
   { label: 'Book', value: 'book' },
+];
+
+const serviceCategoryOptions = [
+  { label: 'Conference', value: 'conference' },
+  { label: 'Journal', value: 'journal' },
+  { label: 'Other', value: 'other' },
 ];
 
 const mediaTypeOptions = [
@@ -306,6 +314,46 @@ export default function AdminPage() {
                     <Field label="Institution" value={item.institution} onChange={(v) => update({ institution: v })} />
                     <Field label="Period" value={item.period} onChange={(v) => update({ period: v })} />
                     <Field label="Detail" value={item.detail ?? ''} onChange={(v) => update({ detail: v })} />
+                    <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
+                  </div>
+                )}
+              />
+            )}
+
+            {activeTab === 'research-visits' && (
+              <CrudTab<ResearchVisitData>
+                apiPath="/api/research-visits"
+                sortable
+                emptyItem={{ institution: '', location: '', period: '', supervisor: '', supervisor_url: '', sort_order: 0 }}
+                getLabel={(item) => `${item.institution || 'Untitled'}${item.period ? ` — ${item.period}` : ''}`}
+                renderForm={(item, update) => (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="sm:col-span-2">
+                      <Field label="Institution" value={item.institution} onChange={(v) => update({ institution: v })} />
+                    </div>
+                    <Field label="Location" value={item.location ?? ''} onChange={(v) => update({ location: v })} />
+                    <Field label="Period" value={item.period ?? ''} onChange={(v) => update({ period: v })} />
+                    <Field label="Supervisor" value={item.supervisor ?? ''} onChange={(v) => update({ supervisor: v })} />
+                    <Field label="Supervisor URL" value={item.supervisor_url ?? ''} onChange={(v) => update({ supervisor_url: v })} />
+                    <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
+                  </div>
+                )}
+              />
+            )}
+
+            {activeTab === 'academic-service' && (
+              <CrudTab<AcademicServiceData>
+                apiPath="/api/academic-service"
+                sortable
+                emptyItem={{ name: '', category: 'conference', years: '', sort_order: 0 }}
+                getLabel={(item) => `${item.name || 'Untitled'}${item.years ? ` — ${item.years}` : ''}`}
+                renderForm={(item, update) => (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="sm:col-span-2">
+                      <Field label="Name (venue / journal)" value={item.name} onChange={(v) => update({ name: v })} />
+                    </div>
+                    <Field label="Category" value={item.category} onChange={(v) => update({ category: v })} options={serviceCategoryOptions} />
+                    <Field label="Years (comma separated)" value={item.years ?? ''} onChange={(v) => update({ years: v })} />
                     <Field label="Sort Order" value={String(item.sort_order)} onChange={(v) => update({ sort_order: Number(v) })} type="number" />
                   </div>
                 )}

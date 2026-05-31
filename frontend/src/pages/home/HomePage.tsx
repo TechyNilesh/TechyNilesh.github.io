@@ -8,6 +8,7 @@ import {
   SkillsSkeleton,
   AchievementsSkeleton,
   EducationSkeleton,
+  AcademicServiceSkeleton,
   CertificationsSkeleton,
   ResumeSkeleton,
 } from '../../components/SectionSkeletons';
@@ -17,6 +18,7 @@ import Experience from './sections/Experience';
 import Skills from './sections/Skills';
 import Achievements from './sections/Achievements';
 import Education from './sections/Education';
+import AcademicService from './sections/AcademicService';
 import Certifications from './sections/Certifications';
 import Resume from './sections/Resume';
 
@@ -75,6 +77,9 @@ export default function HomePage() {
       </LazySection>
       <LazySection skeleton={<EducationSkeleton />}>
         <Education />
+      </LazySection>
+      <LazySection skeleton={<AcademicServiceSkeleton />}>
+        <AcademicService />
       </LazySection>
       <LazySection skeleton={<CertificationsSkeleton />}>
         <Certifications />
