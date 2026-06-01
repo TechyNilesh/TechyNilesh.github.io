@@ -35,7 +35,7 @@ export default function AcademicService() {
     .filter((g) => g.items.length > 0);
 
   return (
-    <SectionWrapper id="academic-service" title="Academic Service" contentClassName="space-y-12">
+    <SectionWrapper id="academic-service" title="Academic Activities" contentClassName="space-y-12">
       {visits.length > 0 && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-6">
