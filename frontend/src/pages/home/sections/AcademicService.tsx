@@ -17,10 +17,36 @@ interface ServiceItem {
   years: string;
 }
 
+// Supervisor text may contain [Name](url) links, so a visit can link several people.
+// Plain text falls back to the single supervisor_url.
+function renderSupervisor(text: string, url?: string | null) {
+  const linkClass = 'text-primary hover:underline';
+  if (!text.includes('](')) {
+    return url ? (
+      <a href={url} target="_blank" rel="noopener noreferrer" className={linkClass}>{text}</a>
+    ) : (
+      <span className="text-foreground/80">{text}</span>
+    );
+  }
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer" className={linkClass}>{m[1]}</a>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <span className="text-foreground/80">{parts}</span>;
+}
+
 const categoryOrder: { key: string; label: string }[] = [
-  { key: 'conference', label: 'Conferences' },
+  { key: 'other', label: 'Organising' },
+  { key: 'conference', label: 'Reviewer' },
   { key: 'journal', label: 'Journals' },
-  { key: 'other', label: 'Other' },
 ];
 
 export default function AcademicService() {
@@ -63,18 +89,7 @@ export default function AcademicService() {
                 {visit.supervisor && (
                   <p className="text-sm text-muted-foreground/70 font-light mt-1">
                     Visiting researcher under the supervision of{' '}
-                    {visit.supervisor_url ? (
-                      <a
-                        href={visit.supervisor_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:underline"
-                      >
-                        {visit.supervisor}
-                      </a>
-                    ) : (
-                      <span className="text-foreground/80">{visit.supervisor}</span>
-                    )}
+                    {renderSupervisor(visit.supervisor, visit.supervisor_url)}
                   </p>
                 )}
               </div>
@@ -86,7 +101,7 @@ export default function AcademicService() {
       {grouped.length > 0 && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-6">
-            Reviewer &amp; PC Member
+            Committees &amp; Reviewing
           </h3>
           <div className="space-y-5">
             {grouped.map((group) => (

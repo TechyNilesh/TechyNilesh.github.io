@@ -1,6 +1,7 @@
 const SITE_URL = 'https://nileshverma.com';
 const SITE_NAME = 'Nilesh Verma';
-const DEFAULT_IMAGE = `${SITE_URL}/profile.webp`;
+const DEFAULT_IMAGE = 'https://nileshverma.com/og-card.jpg';
+const DEFAULT_IMAGE_ALT = 'Nilesh Verma, AI Research Scientist at the AI Institute, University of Waikato';
 const TWITTER_HANDLE = '@techynilesh';
 
 interface SEOProps {
@@ -40,7 +41,16 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
+      {image === DEFAULT_IMAGE && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={DEFAULT_IMAGE_ALT} />
+          <meta name="twitter:image:alt" content={DEFAULT_IMAGE_ALT} />
+        </>
+      )}
       <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="en_NZ" />
 
       {/* X (Twitter) Card */}
       <meta name="twitter:card" content="summary_large_image" />

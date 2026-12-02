@@ -40,6 +40,7 @@ const projectTypeOptions = [
 const publicationTypeOptions = [
   { label: 'Conference', value: 'conference' },
   { label: 'Journal', value: 'journal' },
+  { label: 'Preprint', value: 'preprint' },
   { label: 'Book Chapter', value: 'book-chapter' },
   { label: 'Patent', value: 'patent' },
   { label: 'Book', value: 'book' },
@@ -48,7 +49,7 @@ const publicationTypeOptions = [
 const serviceCategoryOptions = [
   { label: 'Conference', value: 'conference' },
   { label: 'Journal', value: 'journal' },
-  { label: 'Other', value: 'other' },
+  { label: 'Organising / Other', value: 'other' },
 ];
 
 const mediaTypeOptions = [

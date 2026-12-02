@@ -10,7 +10,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url,
 ).toString();
 
-type PublicationType = 'conference' | 'journal' | 'book-chapter' | 'patent' | 'book';
+type PublicationType = 'conference' | 'journal' | 'preprint' | 'book-chapter' | 'patent' | 'book';
 
 interface ImageRecord {
   id: number;
@@ -186,6 +186,7 @@ const pubFilters: { id: PublicationType | 'all'; label: string; icon: typeof Lay
   { id: 'all', label: 'All', icon: LayoutGrid },
   { id: 'conference', label: 'Conference', icon: Mic },
   { id: 'journal', label: 'Journal', icon: BookText },
+  { id: 'preprint', label: 'Preprint', icon: FileText },
   { id: 'book-chapter', label: 'Book Chapter', icon: BookMarked },
   { id: 'patent', label: 'Patent', icon: ScrollText },
   { id: 'book', label: 'Book', icon: Library },
@@ -237,6 +238,7 @@ export default function PublicationsPage() {
     switch (type) {
       case 'conference': return 'Conference';
       case 'journal': return 'Journal';
+      case 'preprint': return 'Preprint';
       case 'book-chapter': return 'Book Chapter';
       case 'patent': return 'Patent';
       case 'book': return 'Book';

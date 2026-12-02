@@ -14,9 +14,9 @@ export default function Skills() {
   if (loading || skillCategories.length === 0) return null;
 
   return (
-    <SectionWrapper id="skills" title="Skills">
+    <SectionWrapper id="skills" title="Expertise">
       <p className="body-text mb-6">
-        Core competencies across the full AI stack — from generative models and ML frameworks to cloud infrastructure and web development.
+        Research expertise in adaptive machine learning, backed by the software skills to turn methods into working open-source systems.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">

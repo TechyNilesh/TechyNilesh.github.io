@@ -68,10 +68,11 @@ function MediaThumbnail({ media, title, className, onClick }: { media: MediaFile
   const [imgLoaded, setImgLoaded] = useState(false);
 
   if (media.type === 'image') {
+    // Fixed frame like every other thumbnail, with the whole image fitted inside (no cropping).
     return (
-      <div className={`media-frame overflow-hidden rounded-xl relative cursor-zoom-in ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl relative cursor-zoom-in bg-muted/20 ${className}`} onClick={onClick}>
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-muted-foreground/10 rounded-xl" />}
-        <img src={media.url} alt={title} loading="lazy" onLoad={() => setImgLoaded(true)} className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} />
+        <img src={media.url} alt={title} loading="lazy" onLoad={() => setImgLoaded(true)} className={`w-full h-full object-contain hover:scale-105 transition-all duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} />
       </div>
     );
   }
