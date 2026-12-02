@@ -51,14 +51,14 @@ const filters: { id: ProjectType | 'all'; label: string; icon: typeof LayoutGrid
   { id: 'opensource', label: 'Open Source', icon: Code },
 ];
 
-function MediaThumbnail({ media, title, className, onClick }: { media: MediaItem; title: string; className?: string; onClick: () => void }) {
+function MediaThumbnail({ media, title, className, imageClassName, onClick }: { media: MediaItem; title: string; className?: string; imageClassName?: string; onClick: () => void }) {
   const [imgLoaded, setImgLoaded] = useState(false);
 
   if (media.type === 'image') {
     return (
-      <div className={`media-frame overflow-hidden rounded-xl relative cursor-zoom-in bg-muted/20 ${className}`} onClick={onClick}>
+      <div className={`media-frame overflow-hidden rounded-xl relative cursor-zoom-in max-w-full ${imgLoaded ? 'w-fit' : 'w-52'} ${imageClassName ?? className}`} onClick={onClick}>
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-muted-foreground/10 rounded-xl" />}
-        <img src={media.url} alt={title} loading="lazy" onLoad={() => setImgLoaded(true)} className={`w-full h-full object-contain hover:scale-105 transition-all duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} />
+        <img src={media.url} alt={title} loading="lazy" onLoad={() => setImgLoaded(true)} className={`h-full w-auto max-w-full object-contain hover:scale-105 transition-all duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} />
       </div>
     );
   }
@@ -186,14 +186,14 @@ export default function ProjectsPage() {
 
                   {hasMedia && allMedia.length === 1 && (
                     <div className="mt-4">
-                      <MediaThumbnail media={allMedia[0]} title={project.title} className="w-full sm:w-64 h-48" onClick={() => openInLightbox(allMedia[0], allMedia)} />
+                      <MediaThumbnail media={allMedia[0]} title={project.title} className="w-full sm:w-64 h-48" imageClassName="h-48" onClick={() => openInLightbox(allMedia[0], allMedia)} />
                     </div>
                   )}
 
                   {hasMedia && allMedia.length > 1 && (
                     <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent mt-4">
                       {allMedia.map((media, i) => (
-                        <MediaThumbnail key={i} media={media} title={`${project.title} ${i + 1}`} className="shrink-0 w-52 h-40" onClick={() => openInLightbox(media, allMedia)} />
+                        <MediaThumbnail key={i} media={media} title={`${project.title} ${i + 1}`} className="shrink-0 w-52 h-40" imageClassName="shrink-0 h-40" onClick={() => openInLightbox(media, allMedia)} />
                       ))}
                     </div>
                   )}
