@@ -1,210 +1,273 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Nilesh Verma - Industry Resume
-% Based on Deedy Resume OpenFonts Template
-% Compiled with XeLaTeX
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\documentclass[]{deedy-resume-openfont}
-\usepackage{fancyhdr}
-\usepackage{fontawesome5}
-
-\pagestyle{fancy}
-\fancyhf{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Nilesh Verma - Academic / Research CV (single column)
+% Compile with XeLaTeX from inside src/:  xelatex resume.tex  (run twice)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{academic-cv}
 
 \begin{document}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     TITLE NAME
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\namesection{Nilesh}{Verma}{
-\href{mailto:me@nileshverma.com}{\faIcon{envelope}\ me@nileshverma.com} \quad
-\faIcon{phone}\ +64 02108050680 \quad
-\faIcon{map-marker-alt}\ Auckland, NZ \quad
-\href{https://nileshverma.com}{\faIcon{globe}\ Website} \quad
-\href{https://www.linkedin.com/in/techynilesh/}{\faIcon{linkedin}\ LinkedIn} \quad
-\href{https://github.com/TechyNilesh}{\faIcon{github}\ GitHub}
-}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   HEADER
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeheader{Nilesh}{Verma}%
+{}%
+{\href{mailto:me@nileshverma.com}{\faIcon{envelope}\ me@nileshverma.com} \quad
+ \faIcon{phone}\ +64 21 080 50680 \quad
+ \faIcon{map-marker-alt}\ Auckland, New Zealand}%
+{\href{https://nileshverma.com}{\faIcon{globe}\ nileshverma.com} \quad
+ \href{https://scholar.google.com/citations?user=ymceHxcAAAAJ&hl=en}{\faIcon{graduation-cap}\ Google Scholar} \quad
+ \href{https://github.com/TechyNilesh}{\faIcon{github}\ TechyNilesh} \quad
+ \href{https://www.linkedin.com/in/techynilesh/}{\faIcon{linkedin}\ techynilesh}}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     COLUMN ONE
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   RESEARCH SUMMARY
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Research Summary}
+AI research scientist and Research Fellow at the AI Institute, University of Waikato, working on
+adaptive intelligence, meaning machine learning systems that keep learning as data and tasks change.
+My research spans automated machine learning (AutoML), online and continual learning on data streams,
+tabular and time-series foundation models, and agentic AI, with publications at KDD, ICDM, PAKDD,
+ACM SAC, PRICAI, and the AutoML Conference. Alongside research I build and maintain open-source ML
+software (100K+ downloads) and lead TuiML, an agentic machine learning library.
 
-\begin{minipage}[t]{0.33\textwidth}
+\section{Research Interests}
+\skillrow{Core}{Automated Machine Learning (AutoML), online and continual learning, data stream learning}
+\skillrow{Methods}{Online model selection and tuning, Bayesian optimisation, meta-learning, streaming anomaly detection and clustering, drift detection}
+\skillrow{Emerging}{Tabular and time-series foundation models, agentic AI and LLM agents, machine learning for finance}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     SKILLS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{Skills}
-
-\subsection{GenAI \& LLMs}
-OpenAI GPT \textbullet{} Claude \textbullet{} Gemini \\
-LangChain \textbullet{} CrewAI \textbullet{} RAG Systems \\
-Prompt Engineering \textbullet{} Fine-Tuning \\
-Agentic Workflows \textbullet{} Multimodal AI \\
-Multi-Agent Orchestration
-\sectionsep
-
-\subsection{ML / DL Frameworks}
-PyTorch \textbullet{} TensorFlow \textbullet{} scikit-learn \\
-Hugging Face \textbullet{} Keras \textbullet{} XGBoost \\
-OpenCV \textbullet{} NLTK \textbullet{} River \textbullet{} Weka
-\sectionsep
-
-\subsection{Data \& Databases}
-Pandas \textbullet{} NumPy \textbullet{} Seaborn \textbullet{} Plotly \\
-PostgreSQL \textbullet{} MongoDB \textbullet{} Redis \\
-Chroma \textbullet{} FAISS \textbullet{} Vector DBs
-\sectionsep
-
-\subsection{Cloud \& MLOps}
-AWS \textbullet{} Azure \textbullet{} GCP \\
-Docker \textbullet{} Kubernetes \textbullet{} MLflow \\
-Git \textbullet{} Nginx \textbullet{} MLOps \textbullet{} n8n
-\sectionsep
-
-\subsection{Languages \& APIs}
-Python \textbullet{} C++ \textbullet{} TypeScript \\
-FastAPI \textbullet{} Flask \textbullet{} React \textbullet{} Node.js \\
-REST APIs \textbullet{} WebSockets
-\sectionsep
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     KEY PROJECTS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{Key Projects}
-\textbf{\href{https://github.com/TechyNilesh/DeepImageSearch}{Deep Image Search}} | {\small 50K+ downloads} \\
-\textbf{\href{https://github.com/TechyNilesh/DeepTextSearch}{Deep Text Search}} | {\small 50+ languages} \\
-\textbf{\href{https://github.com/TechyNilesh/SSEM}{SSEM}} | {\small NLP evaluation} \\
-\textbf{AkoDesk} | {\small AI voice platform} \\
-\textbf{Weka.ai} | {\small No-code ML}
-\sectionsep
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     ACHIEVEMENTS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{Achievements}
-\textbullet{} Won 1\textsuperscript{st} in MachineHack Retail Price Prediction (All India) \\
-\textbullet{} Placed 3\textsuperscript{rd} in AppScript, a 48-hour IEEE Hackathon \\
-\textbullet{} Built Covid-19 CT-Scan detection tool, featured in regional news
-\sectionsep
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     EDUCATION
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   EDUCATION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Education}
 
-\subsection{University of Waikato}
-\descript{PhD in AutoML for Data Streams}
-\location{Jul 2023 - Present | New Zealand}
-Research \& Enterprise Scholarship
-\sectionsep
+\entry{PhD in Computer Science}{Jul 2023 -- Nov 2026}
+      {University of Waikato}{Hamilton, New Zealand}
+\begin{bullets}
+  \item Thesis: Automated Machine Learning for Evolving Data Streams. Oral examination passed, November 2026.
+  \item Supervisors: Prof.\ Albert Bifet and Prof.\ Bernhard Pfahringer.
+  \item Funded by the University of Waikato Research \& Enterprise Scholarship.
+\end{bullets}
+\entrysep
 
-\subsection{ABV Vishwavidyalaya}
-\descript{MSc in Computer Science}
-\location{Jul 2018 - Jul 2020 | India}
-\textbf{Gold Medalist}
-\sectionsep
+\entry{M.Sc.\ in Computer Science}{Jul 2018 -- Jul 2020}
+      {Atal Bihari Vajpayee Vishwavidyalaya}{Bilaspur, India}
+\begin{bullets}
+  \item Gold Medalist.
+\end{bullets}
+\entrysep
 
-\subsection{Bilaspur University}
-\descript{BSc in Computer Science}
-\location{Jul 2014 - Jul 2017 | India}
-\textbf{Gold Medalist}
-\sectionsep
+\entry{B.Sc.\ in Computer Science}{Jul 2014 -- Jul 2017}
+      {Bilaspur University}{Bilaspur, India}
+\begin{bullets}
+  \item Gold Medalist.
+\end{bullets}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
-%     COLUMN TWO
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   RESEARCH APPOINTMENTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Research Appointments}
 
-\end{minipage}
-\hspace{0.02\textwidth}
-\begin{minipage}[t]{0.64\textwidth}
+\entry{Research Fellow}{Apr 2026 -- Present}
+      {AI Institute, University of Waikato}{Hamilton, New Zealand}
+\begin{bullets}
+  \item Lead the design and development of TuiML, an open-source agentic machine learning library
+        for building, training, and deploying ML agents.
+  \item Research tabular and time-series foundation models for evolving data streams and finance.
+  \item Develop tutorials and teaching material on machine learning and data streams.
+  \item Research consultant to Farmmedix Lab (agri-tech), architecting an LLM-driven analytics
+        platform on Azure with React, Node.js, Claude, and Docker.
+\end{bullets}
+\entrysep
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     BIO
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\entry{Research Visitor}{Sep 2026 -- Oct 2026}
+      {FinAI Lab (T\'el\'ecom Paris \& BNP Paribas joint lab)}{Paris, France}
+\begin{bullets}
+  \item Supervised by Dr.\ Mariam Barry (BNP Paribas) and Prof.\ Albert Bifet (T\'el\'ecom Paris).
+  \item Machine learning for finance with BNP Paribas researchers: built a walk-forward benchmark of
+        financial asset recommendation on real banking data (FAR-Trans), comparing collaborative
+        filtering, deep forecasters, and zero-shot time-series foundation models.
+  \item Gave the invited seminar ``Toward Adaptive Intelligence'' at T\'el\'ecom Paris.
+\end{bullets}
+\entrysep
 
-\section{About Me}
-5+ years building production ML systems, GenAI apps, and open-source tools (80K+ downloads). Completing a PhD in AutoML at the University of Waikato. Available to join immediately.
-\sectionsep
+\entry{Research Visitor}{Sep 2025 -- Oct 2025}
+      {CNRS Labs, Sorbonne Universit\'e}{Paris, France}
+\begin{bullets}
+  \item Hosted by Dr.\ Maroua Bahri. Developed a Bayesian optimisation framework that tunes
+        hyperparameters on live data streams without retraining from scratch.
+  \item Studied model selection for streaming ML under limited compute budgets.
+\end{bullets}
+\entrysep
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     EXPERIENCE
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\entry{Research Assistant}{Jan 2025 -- Apr 2026}
+      {TAIAO / AI Institute, University of Waikato}{Hamilton, New Zealand}
+\begin{bullets}
+  \item Built the ML pipelines behind Weka.ai: automated training and deployment
+        for computer vision, NLP, and streaming models.
+  \item Worked with industry partners to integrate LLM agents and streaming ML into their products.
+\end{bullets}
 
-\section{Experience}
-
-\runsubsection{University of Waikato}
-\descript{| ML Engineer - AI Institute}
-\location{Jan 2025 - Present | Hamilton, New Zealand}
-\vspace{\topsep}
-\begin{tightemize}
-\item Built the ML pipelines behind Weka Web and Weka Copilot, covering automated training and deployment for computer vision, NLP, and streaming ML models.
-\item Worked with companies to integrate LLM agents and streaming ML into their existing products.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-\runsubsection{Sorbonne Universit\'{e}}
-\descript{| Research Visitor - CNRS Labs}
-\location{Sep 2025 - Oct 2025 | Paris, France}
-\begin{tightemize}
-\item Developed a Bayesian optimization framework that tunes hyperparameters on live data streams without retraining from scratch.
-\item Researched AutoML and model selection methods for streaming ML under limited compute budgets.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-\runsubsection{Moana Digital Solutions}
-\descript{| AI Engineer (Consultant)}
-\location{Nov 2023 - Aug 2024 | Auckland, New Zealand}
-\begin{tightemize}
-\item Shipped 3 AI micro-SaaS products using LLMs and LangChain: a grammar-checking API, a RAG-powered legal assistant, and a voice-interactive AI coaching platform.
-\item Integrated ChatGPT APIs with WebRTC for real-time voice interaction across products.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-\runsubsection{Amlgo Labs}
-\descript{| Data Scientist}
-\location{May 2022 - Jun 2023 | India}
-\begin{tightemize}
-\item Deployed NLP pipelines on AWS that parsed 10K+ automotive documents daily into structured analytics data.
-\item Built social media analysis and information extraction pipelines for the automotive domain.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-\runsubsection{Xceedance Inc}
-\descript{| Data Scientist}
-\location{May 2021 - May 2022 | India}
-\begin{tightemize}
-\item Built BERT and YOLO models that extracted data from insurance emails, PDFs, and scanned images with 92\%+ accuracy.
-\item Owned the full pipeline from raw document ingestion to structured output across multiple insurance products.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-\runsubsection{Gnani.ai}
-\descript{| ML Engineer}
-\location{May 2020 - May 2021 | India}
-\begin{tightemize}
-\item Built conversational AI systems in 8+ languages and deployed the language models as production REST APIs.
-\item Compared multiple NLP frameworks to pick the best model for each regional language.
-\end{tightemize}
-\sectionsep\vspace{-4pt}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     PUBLICATIONS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   PUBLICATIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Publications}
-\nocite{verma2025kdd,verma2025pakdd,verma2024automl}
-\bibliographystyle{unsrt}
-\makeatletter
-\renewcommand{\@biblabel}[1]{[#1]}
-\makeatother
-{\renewcommand\section[2]{}\bibliography{publications}}
+{\lightfont\small\color{muted} Peer-reviewed unless noted. Full list on
+\href{https://scholar.google.com/citations?user=ymceHxcAAAAJ&hl=en}{Google Scholar}.}
 
-\end{minipage}
+\vspace{4pt}{\subfont\color{accent} Conference Papers}
+\begin{publist}
+  \pub{C11} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{Neural Online Meta-learning for Automated Anomaly Detection.}
+    \venue{Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, San Jose, USA, 2027. \textit{(to appear)}
+  \pub{C10} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{AutoDSC: Automated Algorithm Selection and Tuning for Non-Stationary Data Stream Clustering.}
+    \venue{Proceedings of the IEEE International Conference on Data Mining (ICDM)}, Shenyang, China, 2026.
+  \pub{C9} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{AutoDD: Learning to Select Drift Detectors for Evolving Data Streams.}
+    \venue{Proceedings of the IEEE International Conference on Data Mining (ICDM)}, Shenyang, China, 2026.
+  \pub{C8} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{SAMLB: A Streaming AutoML Benchmark.}
+    \venue{International Conference on Automated Machine Learning (AutoML), ABCD Track}, Ljubljana, Slovenia, 2026.
+  \pub{C7} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{AutoSAD: An Adaptive Framework for Streaming Anomaly Detection.}
+    \venue{Pacific Rim International Conference on Artificial Intelligence (PRICAI)}, 2025.
+    \href{https://doi.org/10.1007/978-981-95-7084-3_48}{doi:10.1007/978-981-95-7084-3\_48}
+  \pub{C6} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{Bayesian Stream Tuner: Dynamic Hyperparameter Optimization for Real-Time Data Streams.}
+    \venue{Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2025.
+    \href{https://doi.org/10.1145/3711896.3736852}{doi:10.1145/3711896.3736852}
+  \pub{C5} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{Auto-Reg: A Dynamic AutoML Framework for Streaming Regression.}
+    \venue{Proceedings of the 29th Pacific-Asia Conference on Knowledge Discovery and Data Mining (PAKDD)}, 2025.
+  \pub{C4} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{ASML-REG: Automated Machine Learning for Data Stream Regression.}
+    \venue{Proceedings of the 40th ACM/SIGAPP Symposium on Applied Computing (SAC)}, 2025.
+    \href{https://doi.org/10.1145/3672608.3707742}{doi:10.1145/3672608.3707742}
+  \pub{C3} R.~K.~Sharma, \me, R.~K.~Hota.
+    \textbf{COVIS-Health: A Deep Learning and Explainable AI-Based Decision Support System for Identification of COVID-19.}
+    \venue{International Conference on Ambient Intelligence in Health Care (ICAIHC)}, 2025.
+  \pub{C2} \me, A.~Bifet, B.~Pfahringer, M.~Bahri.
+    \textbf{ASML: A Scalable and Efficient AutoML Solution for Data Streams.}
+    \venue{International Conference on Automated Machine Learning (AutoML)}, 2024.
+  \pub{C1} D.~Dangi, D.~K.~Dixit, A.~Bhagat, R.~Nair, \me.
+    \textbf{Analyzing the Sentiments by Classifying the Tweets Based on COVID-19 Using Machine Learning Classifiers.}
+    \venue{IEEE International Conference on Technology, Research, and Innovation for Betterment of Society (TRIBES)}, 2021.
+\end{publist}
+
+\vspace{4pt}{\subfont\color{accent} Workshop Papers}
+\begin{publist}
+  \pub{W1} \me, M.~Barry, L.~Nagati, A.~Bifet.
+    \textbf{A Comparative Benchmark for Financial Asset Recommendation.}
+    \venue{Future of Machine Learning for Time Series Workshop (FMLTS) at ACML}, Melbourne, Australia, 2026. \textit{(non-archival)}
+\end{publist}
+
+\vspace{4pt}{\subfont\color{accent} Preprints}
+\begin{publist}
+  \pub{A2} \me, D.~Nowak-Assis, A.~Louren\c{c}o, A.~Bifet, B.~Pfahringer, M.~Bahri, N.~J.~S.~Lim.
+    \textbf{Rethinking Tabular Foundation Models On Data Streams.}
+    \venue{arXiv preprint}, 2026.
+    \href{https://arxiv.org/abs/2610.05352}{arXiv:2610.05352}
+  \pub{A1} \me, N.~Lim, A.~Bifet, B.~Pfahringer.
+    \textbf{TuiML: Machine Learning for AI Agents.}
+    \venue{arXiv preprint}, 2026.
+    \href{https://arxiv.org/abs/2609.17984}{arXiv:2609.17984}
+\end{publist}
+
+\vspace{4pt}{\subfont\color{accent} Journal Articles and Book Chapters}
+\begin{publist}
+  \pub{J4} \me, R.~K.~Hota.
+    \textbf{Design and Development of Machine Learning-Based Depression Identification Decision Support System.}
+    In \venue{Machine Learning for Real World Applications}, Springer, 2024.
+  \pub{J3} H.~S.~Hota, D.~K.~Sharma, \me.
+    \textbf{Integration of Deep Learning Techniques for Sentiment and Emotion Analysis of Social Media Data.}
+    \venue{International Journal of Intelligent Systems Technologies and Applications}, 2023.
+    \href{https://doi.org/10.1504/ijista.2023.130552}{doi:10.1504/ijista.2023.130552}
+  \pub{J2} H.~S.~Hota, D.~K.~Sharma, \me.
+    \textbf{COVID-19: Machine Learning Methods Applied for Twitter Sentiment Analysis of Indians Before, During and After Lockdown.}
+    \venue{International Journal of Computing Science and Mathematics}, 17(1):95--105, 2023.
+    \href{https://doi.org/10.1504/ijcsm.2023.130423}{doi:10.1504/ijcsm.2023.130423}
+  \pub{J1} H.~S.~Hota, D.~K.~Sharma, \me.
+    \textbf{Lexicon-based Sentiment Analysis Using Twitter Data: A Case of COVID-19 Outbreak in India and Abroad.}
+    In \venue{Data Science for COVID-19}, Elsevier, 2021.
+    \href{https://doi.org/10.1016/B978-0-12-824536-1.00015-0}{doi:10.1016/B978-0-12-824536-1.00015-0}
+\end{publist}
+
+\vspace{4pt}{\subfont\color{accent} Patents, Books, and Other}
+\begin{publist}
+  \pub{P1} L.~Bhatia, D.~Ghosh, D.~K.~Sahu, P.~K.~Sarangi, \me.
+    \textbf{A Device for the Production of Ethanol from Lignocellulosic Biomass.}
+    German Patent DE 20 2022 102 746, 2022.
+  \pub{B1} \me. \textbf{Python Adventures: A Beginner's Guide for Young Coders.} Book, 2023.
+  \pub{O1} \me. \textbf{Classification of Pima Indian Diabetes Dataset Using Decision Tree Techniques.}
+    \venue{International Journal for Scientific Research \& Development (IJSRD)}, 2020. \textit{(non-refereed)}
+\end{publist}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   SOFTWARE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Open Source}
+\newcommand{\oss}[3]{\noindent\textbf{\href{#2}{#1}} -- #3\par\vspace{1.5pt}}
+\oss{TuiML}{https://github.com/tuiml/tuiml}{Machine learning for humans and agents. Train models with a clean Python API, publish reusable algorithms and datasets, and expose workflows to AI agents through MCP.}
+\oss{EngramX}{https://github.com/TechyNilesh/EngramX}{The open-source agent memory framework with pluggable storage, policies, and observability.}
+\oss{LLMPrice}{https://github.com/TechyNilesh/LLMPrice}{Fast, offline-first LLM pricing lookup for 2500+ models in Python \& TypeScript. Auto-synced daily from LiteLLM.}
+\oss{ZeroLLM}{https://github.com/TechyNilesh/ZeroLLM}{One pip install, auto-detects your hardware, downloads the right model, and you're chatting with any LLM in 3 lines of Python.}
+\oss{DeepImageSearch}{https://github.com/TechyNilesh/DeepImageSearch}{AI-powered image search with text-to-image, image-to-image, hybrid search, and LLM-powered captioning.}
+\oss{DeepTextSearch}{https://github.com/TechyNilesh/DeepTextSearch}{Embed. Search. Rerank. The complete text search engine in a single library.}
+\oss{chatui}{https://ctan.org/pkg/chatui}{A \LaTeX{} package on CTAN that typesets AI chat transcripts for papers and reports.}
+\oss{SSEM}{https://github.com/TechyNilesh/SSEM}{Lightweight evaluation metrics for LLMs and AI agents. No platform. No API keys. Just scores.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   ACADEMIC SERVICE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Academic Service}
+\skillrow{Organising}{Web Chair, PAKDD 2027}
+\skillrow{Reviewer / PC Member}{KDD 2027; AAAI 2027; ICLR 2027; ICDM 2026; CIKM 2026; NeurIPS 2026 AutoMLR Workshop; AAAI 2025; PRICAI 2025}
+\skillrow{Invited Talks}{Toward Adaptive Intelligence, DIG Seminar, T\'el\'ecom Paris (13 Oct 2026)}
+\skillrow{Conference Talks}{FMLTS Workshop at ACML 2026 (talk, remote); ICDM 2026 (two oral presentations and posters, AutoDD and AutoDSC); AutoML 2026 (oral talk, SAMLB)}
+\skillrow{Research Visits}{FinAI Lab (T\'el\'ecom Paris \& BNP Paribas joint lab), Paris (Sep--Oct 2026);
+  University of Magdeburg (Oct 2026), hosted by Prof.\ Myra Spiliopoulou;
+  CNRS Labs, Sorbonne Universit\'e, Paris (Sep--Oct 2025), hosted by Dr.\ Maroua Bahri}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   HONOURS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Honours and Awards}
+\entryline{Research \& Enterprise Scholarship for doctoral study, University of Waikato}{2023}
+\entryline{Qualified NTA-NET (national eligibility for Assistant Professor, India) on first attempt}{2020}
+\entryline{Gold Medal, M.Sc.\ Computer Science, Atal Bihari Vajpayee Vishwavidyalaya}{2020}
+\entryline{1\textsuperscript{st} place, Great Indian Hiring Hackathon (retail price forecasting), MachineHack}{2020}
+\entryline{1\textsuperscript{st} place, Data Sprint \#16: Electronic Products Pricing Hackathon, DPhi}{2020}
+\entryline{3\textsuperscript{rd} place, AppScript 48-hour Hackathon, IEEE APSIT}{2021}
+\entryline{Gold Medal, B.Sc.\ Computer Science, Bilaspur University}{2017}
+\entryline{Real-time COVID-19 CT-scan detection software featured in state-level news}{2020}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   INDUSTRY EXPERIENCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Industry Experience}
+\entry{Data Scientist}{May 2022 -- Jun 2023}{Amlgo Labs}{Gurugram, India}
+\begin{bullets}
+  \item NLP pipelines on AWS parsing 10K+ automotive documents per day into structured analytics data.
+\end{bullets}
+\entrysep
+\entry{Data Scientist}{May 2021 -- May 2022}{Xceedance Inc}{Gurugram, India}
+\begin{bullets}
+  \item BERT and YOLO models for information extraction from insurance emails, PDFs, and scanned images (92\%+ accuracy).
+\end{bullets}
+\entrysep
+\entry{NLP / ML Engineer}{Feb 2021 -- May 2021}{Gnani.ai}{Bangalore, India}
+\begin{bullets}
+  \item Conversational AI in 8+ Indian languages, served as production REST APIs.
+\end{bullets}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   SKILLS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Technical Skills}
+\skillrow{Streaming ML}{River, Weka, scikit-learn, online evaluation (prequential), concept drift detection}
+\skillrow{Deep Learning}{PyTorch, TensorFlow, Keras, Hugging Face Transformers, OpenCV}
+\skillrow{LLMs \& Agents}{Claude, GPT, Gemini, LangChain, CrewAI, RAG, fine-tuning, multi-agent orchestration}
+\skillrow{Languages}{Python, C++, TypeScript/JavaScript, SQL, \LaTeX}
+\skillrow{Systems}{Docker, Kubernetes, MLflow, AWS, Azure, GCP, FastAPI, PostgreSQL, vector databases}
+
 \end{document}

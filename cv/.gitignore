@@ -1,0 +1,12 @@
+# LaTeX build artifacts
+src/*.aux
+src/*.log
+src/*.out
+src/*.bbl
+src/*.blg
+src/*.synctex.gz
+src/resume.pdf
+yaac/*.aux
+yaac/*.log
+yaac/*.out
+yaac/cv.pdf
