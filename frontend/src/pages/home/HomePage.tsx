@@ -34,7 +34,7 @@ const personJsonLd = {
       '@id': 'https://nileshverma.com/#person',
       name: 'Nilesh Verma',
       url: 'https://nileshverma.com/',
-      image: 'https://api.nileshverma.com/api/assets/portfolio/images/profile.webp',
+      image: 'https://api.nileshverma.com/api/assets/portfolio/images/profile-2026-12.webp',
       jobTitle: 'Research Fellow',
       description: 'AI researcher working on adaptive intelligence across automated machine learning, online and continual learning, foundation models on data streams, and agentic AI.',
       knowsAbout: ['Automated Machine Learning', 'Data Stream Learning', 'Tabular Foundation Models', 'Agentic AI'],
