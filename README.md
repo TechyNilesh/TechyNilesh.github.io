@@ -93,6 +93,10 @@ What the talk was about.
 
 The six newest items appear as news on the home page.
 
+### A project page for a paper
+
+Create the folder `src/content/project-pages/<paper file name>/` and add `index.md`, using the ICLR 2027 one as a model. Optional files: `video.mp4`, `video-mobile.mp4` and `poster.jpg`. The paper then gets a full page without the site header, and a "Project page" button in the publications list.
+
 ### Add a project
 
 Create the folder `src/content/projects/my-project/`, put one picture in it, and add `index.md`:

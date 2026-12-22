@@ -15,6 +15,7 @@ date: "2027"
 selected: true
 links:
   Paper: https://arxiv.org/abs/2610.05352
+  OpenReview: https://openreview.net/forum?id=HoP6ZjH60r
 keywords:
   - Tabular Foundation Models
   - Data Streams

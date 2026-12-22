@@ -90,6 +90,32 @@ details[open] { flex-basis: 100%; order: 1; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 footer .wrap { padding-block: 16px; }
 
+main:has(.project) + footer { text-align: center; }
+.project header { text-align: center; margin: 12px 0 32px; }
+.project h1 { font-size: 2.3rem; font-weight: 700; margin-bottom: 18px; text-wrap: balance; }
+.project h2 { text-align: center; margin-top: 56px; }
+.authors { font-size: 1.1rem; margin-bottom: 8px; }
+.authors span, .aff { display: inline-block; }
+.aff { margin: 0 8px; }
+.project sup { font-size: .7em; line-height: 0; margin: 0 1px; }
+.conf { font-weight: 600; font-size: 1.15rem; margin: 12px 0; }
+.project .links { justify-content: center; margin-top: 16px; }
+.project .links > * { font-size: .95rem; padding: 7px 16px; border-radius: 99px; }
+.soon { border: 1px dashed var(--line); color: var(--muted); line-height: 1.4; }
+.project figure { margin: 0 0 24px; }
+.project figure img, .project .body img, .project video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.project .body img { padding: 14px; }
+.project video { width: min(1320px, 100vw - 48px); max-width: none; margin-left: 50%; transform: translateX(-50%); }
+.project figcaption, .project .body p > em:only-of-type { display: block; margin-top: 10px; color: var(--muted); font-size: .92rem; font-style: normal; text-align: center; }
+.project .body p:has(> img) { margin: 0 0 32px; }
+.tldr { background: var(--soft); border-left: 3px solid var(--accent); padding: 16px 20px; font-size: 1.08rem; }
+.project li { margin-bottom: 8px; }
+.project table { display: block; overflow-x: auto; border-collapse: collapse; width: max-content; max-width: 100%; margin: 0 auto 8px; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.project th, .project td { padding: 7px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.bib { position: relative; }
+.bib pre { margin: 0; padding: 18px; background: var(--soft); border-radius: 4px; overflow-x: auto; font-size: .85rem; line-height: 1.55; }
+.bib button { position: absolute; top: 10px; right: 10px; padding: 4px 12px; font: inherit; font-size: .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+
 @media (max-width: 720px) {
   .top .wrap { gap: 0 4px; padding-block: 6px; }
   .tool { padding: 10px; }
@@ -114,5 +140,9 @@ footer .wrap { padding-block: 16px; }
   .badge { justify-self: start; }
   .post { flex-direction: column; gap: 14px; }
   .post > a { flex: none; width: 100%; }
+  .project h1 { font-size: 1.65rem; }
+  .project video { width: 100%; margin-left: 0; transform: none; }
+  .project .body img { padding: 6px; }
+  .project th, .project td { padding: 7px 10px; }
   .shots img { height: 100px; }
 }

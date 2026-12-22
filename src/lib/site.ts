@@ -41,6 +41,16 @@ export function imagesFor(collection: 'media' | 'projects', id: string): ImageMe
   return Object.keys(files).filter((k) => k.startsWith(`../content/${collection}/${slug}/`)).sort().map((k) => files[k].default);
 }
 
+// Project pages: src/content/project-pages/<paper file name>/, with optional video.mp4, video-mobile.mp4 and poster.jpg.
+export const getProjectPage = async (paper: string) =>
+  (await getCollection('projectPages')).find((p) => p.id.replace(/\/index$/, '') === paper);
+const videoFiles = import.meta.glob<string>('../content/project-pages/*/{video,video-mobile}.mp4', { query: '?url', import: 'default', eager: true });
+const posterFiles = import.meta.glob<{ default: ImageMetadata }>('../content/project-pages/*/poster.jpg', { eager: true });
+export function videosFor(id: string) {
+  const dir = `../content/project-pages/${id.replace(/\/index$/, '')}`;
+  return { wide: videoFiles[`${dir}/video.mp4`], mobile: videoFiles[`${dir}/video-mobile.mp4`], poster: posterFiles[`${dir}/poster.jpg`]?.default.src };
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export function formatDate(d: string): string {
   const [y, m, day] = d.split('-');

@@ -1,13 +1,17 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ProjectPage from '../../components/ProjectPage.astro';
 import Links from '../../components/Links.astro';
-import { getPublications, formatDate, profile } from '../../lib/site';
+import { getImage } from 'astro:assets';
+import { getPublications, getProjectPage, formatDate, profile } from '../../lib/site';
 import { publication, doiOf, venueName, isSoftware } from '../../lib/schema';
 export const getStaticPaths = async () => (await getPublications()).map((pub) => ({ params: { slug: pub.id }, props: { pub } }));
 const { pub } = Astro.props;
 const { title, authors, date, type, links, keywords, venue } = pub.data;
 const { Content } = await render(pub);
+const page = await getProjectPage(pub.id);
+const share = page?.data.hero && await getImage({ src: page.data.hero, width: 1200, format: 'png' });
 const abstract = pub.body?.trim().replace(/\s+/g, ' ') ?? '';
 const lead = `${authors.join(', ')}. ${venueName(pub)}.`;
 const description = abstract ? (abstract.length > 158 ? abstract.slice(0, 157).replace(/\s\S*$/, '') + '…' : abstract) : lead;
@@ -16,7 +20,7 @@ const scholar = !isSoftware(pub) && ['conference', 'workshop', 'journal', 'prepr
 const venueTag = type === 'journal' ? 'citation_journal_title' : type === 'book-chapter' ? 'citation_inbook_title' : ['conference', 'workshop'].includes(type) ? 'citation_conference_title' : undefined;
 const pdf = Object.values(links).find((u) => u.endsWith('.pdf'));
 ---
-<Base title={title} description={description} ogType="article" jsonLd={[publication(pub, true)]} crumbs={[['Publications', '/publications'], [title, `/publications/${pub.id}`]]}>
+<Base title={title} description={description} ogType="article" bare={!!page} image={share && { src: share.src, width: 1200, height: Math.round(1200 * page!.data.hero!.height / page!.data.hero!.width), alt: page!.data.heroAlt ?? title }} jsonLd={[publication(pub, true)]} crumbs={[['Publications', '/publications'], [title, `/publications/${pub.id}`]]}>
   <Fragment slot="head">
     {scholar && <>
       <meta name="citation_title" content={title} />
@@ -27,13 +31,13 @@ const pdf = Object.values(links).find((u) => u.endsWith('.pdf'));
       {pdf && <meta name="citation_pdf_url" content={pdf} />}
     </>}
   </Fragment>
-  <article class="paper">
-    <p class="small"><a href="/publications">← All publications</a></p>
+  {!page && <p class="small"><a href="/publications">← All publications</a></p>}
+  {page ? <ProjectPage page={page} title={title} abstract={abstract} /> : <article class="paper">
     <h1>{title}</h1>
     <p>{authors.map((a, i) => <>{i > 0 && ', '}{a === profile.name ? <a class="me" href="/">{a}</a> : a}</>)}</p>
     <p class="muted"><em>{venue}</em> · {formatDate(date)}</p>
     <div class="links"><Links links={links} /></div>
     {abstract && <><h2>Abstract</h2><Content /></>}
     {keywords.length > 0 && <p class="muted small">Keywords: {keywords.join(', ')}</p>}
-  </article>
+  </article>}
 </Base>

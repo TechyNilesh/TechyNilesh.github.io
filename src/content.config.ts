@@ -11,6 +11,24 @@ const links = z.record(z.string(), z.url()).default({});
 const words = z.array(z.string()).default([]);
 
 export const collections = {
+  // Optional full page for a paper. The folder name must match the paper's file name.
+  projectPages: defineCollection({
+    loader: glob({ pattern: '*/index.md', base: './src/content/project-pages' }),
+    schema: ({ image }) => z.object({
+      tldr: z.string(),
+      authors: z.array(z.object({ name: z.string(), at: z.array(z.number()).default([]), url: z.url().optional() })),
+      affiliations: words,
+      conference: z.string().optional(),
+      links,
+      soon: words,
+      hero: image().optional(),
+      heroAlt: z.string().optional(),
+      heroCaption: z.string().optional(),
+      videoTitle: z.string().optional(),
+      videoCaption: z.string().optional(),
+      bibtex: z.string().optional(),
+    }).strict(),
+  }),
   publications: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/publications' }),
     schema: z.object({

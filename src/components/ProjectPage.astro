@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { videosFor } from '../lib/site';
+interface Props { page: CollectionEntry<'projectPages'>; title: string; abstract?: string }
+const { page, title, abstract } = Astro.props;
+const { authors, affiliations, conference, links, soon, tldr, hero, heroAlt, heroCaption, videoTitle, videoCaption, bibtex } = page.data;
+const { Content } = await render(page);
+const { wide, mobile, poster } = videosFor(page.id);
+const icon = (label: string) => (/code/i.test(label) ? 'github' : /arxiv|pdf|paper|slides|openreview/i.test(label) ? 'paper' : 'web');
+---
+<article class="project">
+  <header>
+    <h1>{title}</h1>
+    <p class="authors">{authors.map((a, i) => <><span>{a.url ? <a href={a.url}>{a.name}</a> : a.name}<sup>{a.at.join(',')}</sup>{i < authors.length - 1 && ','}</span>{' '}</>)}</p>
+    <p class="muted small">{affiliations.map((a, i) => <span class="aff"><sup>{i + 1}</sup>{a}</span>)}</p>
+    {conference && <p class="conf">{conference}</p>}
+    <div class="links">
+      {Object.entries(links).map(([label, url]) => <a href={url}><Icon name={icon(label)} />{label}</a>)}
+      {soon.map((label) => <span class="soon"><Icon name={icon(label)} />{label} (coming soon)</span>)}
+      {wide && <a href="#video"><Icon name="video" />Video</a>}
+      {bibtex && <a href="#bibtex"><Icon name="paper" />BibTeX</a>}
+    </div>
+  </header>
+
+  {hero && <figure><Image src={hero} alt={heroAlt ?? ''} width={890} densities={[1, 2]} loading="eager" fetchpriority="high" />{heroCaption && <figcaption>{heroCaption}</figcaption>}</figure>}
+
+  <p class="tldr"><b>In short.</b> {tldr}</p>
+
+  {wide && <section id="video">
+    <h2>{videoTitle ?? 'Video'}</h2>
+    <figure>
+      <video controls muted loop playsinline preload="metadata" poster={poster} aria-label={videoCaption}>
+        {mobile && <source src={mobile} type="video/mp4" media="(max-width: 640px)" />}
+        <source src={wide} type="video/mp4" />
+      </video>
+      {videoCaption && <figcaption>{videoCaption}</figcaption>}
+    </figure>
+  </section>}
+
+  {abstract && <section><h2>Abstract</h2><p>{abstract}</p></section>}
+
+  <div class="body"><Content /></div>
+
+  {bibtex && <section id="bibtex">
+    <h2>BibTeX</h2>
+    <div class="bib"><button type="button">Copy</button><pre>{bibtex.trim()}</pre></div>
+  </section>}
+</article>
+<script is:inline>
+  (() => {
+    const video = document.querySelector('.project video');
+    if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }, { threshold: 0.4 }).observe(video);
+    }
+    const button = document.querySelector('.bib button');
+    button?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(button.nextElementSibling.textContent); button.textContent = 'Copied'; } catch { button.textContent = 'Select and copy'; }
+      setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+  })();
+</script>

@@ -1,11 +1,13 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Links from './Links.astro';
-import { profile } from '../lib/site';
+import Icon from './Icon.astro';
+import { getProjectPage, profile } from '../lib/site';
 interface Props { pub: CollectionEntry<'publications'> }
 const { pub } = Astro.props;
 const { title, authors, venue, badge, links } = pub.data;
 const { Content } = await render(pub);
+const page = await getProjectPage(pub.id);
 ---
 <article class="pub" id={pub.id}>
   <div><span class="badge">{badge}</span></div>
@@ -15,6 +17,7 @@ const { Content } = await render(pub);
     <p class="muted"><em>{venue}</em></p>
     <div class="links">
       {pub.body?.trim() && <details><summary>Abstract</summary><div class="abstract"><Content /></div></details>}
+      {page && <a href={`/publications/${pub.id}`}><Icon name="web" />Project page</a>}
       <Links links={links} />
     </div>
   </div>

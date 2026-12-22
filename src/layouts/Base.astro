@@ -2,8 +2,8 @@
 import '../styles/site.css';
 import { profile } from '../lib/site';
 import { SITE, website } from '../lib/schema';
-interface Props { title?: string; description: string; jsonLd?: object[]; crumbs?: [string, string][]; ogType?: string; noindex?: boolean }
-const { title, description, jsonLd = [], crumbs = [], ogType = 'website', noindex = false } = Astro.props;
+interface Props { title?: string; description: string; jsonLd?: object[]; crumbs?: [string, string][]; ogType?: string; noindex?: boolean; bare?: boolean; image?: { src: string; width: number; height: number; alt: string } }
+const { title, description, jsonLd = [], crumbs = [], ogType = 'website', noindex = false, bare = false, image = { src: '/og-card.jpg', width: 1200, height: 630, alt: `${profile.name}, ${profile.title}` } } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.title}, University of Waikato`;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
 const canonical = new URL(path, Astro.site).href;
@@ -36,10 +36,10 @@ const nav = [['/', 'about'], ['/publications', 'publications'], ['/projects', 'p
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og-card.jpg', Astro.site).href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.title}`} />
+    <meta property="og:image" content={new URL(image.src, Astro.site).href} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@techynilesh" />
     <slot name="head" />
@@ -54,7 +54,7 @@ const nav = [['/', 'about'], ['/publications', 'publications'], ['/projects', 'p
     </script>
   </head>
   <body>
-    <header class="top">
+    {!bare && <header class="top">
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${profile.name}, home`}>NV</a>
         <nav id="menu" aria-label="Main">
@@ -67,10 +67,10 @@ const nav = [['/', 'about'], ['/publications', 'publications'], ['/projects', 'p
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="cross" d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
-    </header>
+    </header>}
     <main class="wrap"><slot /></main>
-    <footer><div class="wrap">© {new Date().getFullYear()} {profile.name}</div></footer>
-    <script is:inline>
+    <footer><div class="wrap">© {new Date().getFullYear()} {bare ? <a href="/">{profile.name}</a> : profile.name}</div></footer>
+    {!bare && <script is:inline>
       document.querySelector('.theme').addEventListener('click', () => {
         const root = document.documentElement;
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -82,6 +82,6 @@ const nav = [['/', 'about'], ['/publications', 'publications'], ['/projects', 'p
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); }
       });
-    </script>
+    </script>}
   </body>
 </html>
