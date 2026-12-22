@@ -1,0 +1,23 @@
+---
+import { SITE, list, personRef } from '../lib/schema';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Links from '../components/Links.astro';
+import { getMedia, imagesFor, formatDate } from '../lib/site';
+const items = await Promise.all((await getMedia()).map(async (m) => ({
+  ...m, slug: m.id.replace(/\/index$/, ''), Content: (await render(m)).Content,
+  shots: await Promise.all(imagesFor('media', m.id).map(async (src) => ({ src, full: (await getImage({ src, width: Math.min(1600, src.width), format: 'webp' })).src }))),
+})));
+---
+<Base title="Talks & Media" description="Conference talks, poster sessions, invited seminars and news featuring Nilesh Verma." jsonLd={[list(items.map((m) => ({ '@type': 'CreativeWork', name: m.data.title, url: `${SITE}/media#${m.slug}`, datePublished: m.data.date, description: m.body?.trim(), about: personRef })))]} crumbs={[['Talks & Media', '/media']]}>
+  <h1>Talks &amp; media</h1>
+  <p class="lead">Conference talks, posters, seminars and news.</p>
+  {items.map(({ data, slug, shots, Content }) => <article class="event" id={slug}>
+    <h2>{data.title}</h2>
+    <div class="muted small">{[formatDate(data.date), data.source].filter(Boolean).join(' · ')}</div>
+    <Content />
+    <div class="links"><Links links={data.links} /></div>
+    {shots.length > 0 && <div class="shots">{shots.map(({ src, full }, i) => <a href={full}><Image src={src} alt={`${data.title}, photo ${i + 1}`} height={130} width={Math.round(130 * src.width / src.height)} densities={[1, 2]} /></a>)}</div>}
+  </article>)}
+</Base>

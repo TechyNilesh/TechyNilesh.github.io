@@ -1,0 +1,18 @@
+---
+import { SITE, list, personRef } from '../lib/schema';
+import Base from '../layouts/Base.astro';
+import { getPosts, formatDate } from '../lib/site';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Articles by Nilesh Verma on machine learning, AI and research." jsonLd={[list(posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: p.link, datePublished: p.date, description: p.summary, image: p.thumb && `${SITE}/blog-covers/${p.slug}.webp`, author: personRef })))]} crumbs={[['Blog', '/blog']]}>
+  <h1>Blog</h1>
+  <p class="lead">Articles on machine learning, AI and research, published on <a href="https://medium.com/@techynilesh">Medium</a>.</p>
+  {posts.map((p, i) => <article class="event post">
+    {p.thumb && <a href={p.link} tabindex="-1" aria-hidden="true"><img src={`/blog-covers/${p.slug}.webp`} alt="" width="480" height="270" loading={i < 4 ? 'eager' : 'lazy'} /></a>}
+    <div>
+      <h2><a href={p.link}>{p.title}</a></h2>
+      <div class="muted small">{formatDate(p.date)}</div>
+      <p>{p.summary}</p>
+    </div>
+  </article>)}
+</Base>

@@ -1,0 +1,16 @@
+# Name, bio and links shown on the home page. Markdown works in "about".
+name: Nilesh Verma
+title: AI Research Scientist
+organization: AI Institute, University of Waikato
+location: New Zealand
+summary: AI researcher and Research Fellow at the AI Institute, University of Waikato, working on adaptive intelligence across automated machine learning, continual learning, foundation models and agentic AI.
+about:
+  - I am an AI researcher and Research Fellow at the AI Institute, **University of Waikato**, New Zealand. My research focuses on adaptive intelligence, building machine learning systems that learn continuously, adapt autonomously and run efficiently in changing environments.
+  - My work spans **automated machine learning**, online and continual learning, **tabular foundation models** and **agentic AI**. My doctoral research investigated how machine learning systems can configure and adapt themselves on evolving data streams under practical compute limits.
+  - This work has appeared at **ACM SIGKDD**, **ICLR**, **IEEE ICDM**, PAKDD, ACM SAC, PRICAI and the AutoML Conference. Alongside research I build open-source AI software with **100K+ downloads** and lead [TuiML](https://tuiml.ai), a machine learning library built for AI agents.
+social:
+  email: mailto:me@nileshverma.com
+  linkedin: https://www.linkedin.com/in/techynilesh/
+  github: https://github.com/TechyNilesh
+  scholar: https://scholar.google.com/citations?user=ymceHxcAAAAJ&hl=en
+  x: https://x.com/techynilesh

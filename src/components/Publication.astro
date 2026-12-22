@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Links from './Links.astro';
+import { profile } from '../lib/site';
+interface Props { pub: CollectionEntry<'publications'> }
+const { pub } = Astro.props;
+const { title, authors, venue, badge, links } = pub.data;
+const { Content } = await render(pub);
+---
+<article class="pub" id={pub.id}>
+  <div><span class="badge">{badge}</span></div>
+  <div>
+    <h3><a href={`/publications/${pub.id}`}>{title}</a></h3>
+    <p>{authors.map((a, i) => <>{i > 0 && ', '}{a === profile.name ? <span class="me">{a}</span> : a}</>)}</p>
+    <p class="muted"><em>{venue}</em></p>
+    <div class="links">
+      {pub.body?.trim() && <details><summary>Abstract</summary><div class="abstract"><Content /></div></details>}
+      <Links links={links} />
+    </div>
+  </div>
+</article>

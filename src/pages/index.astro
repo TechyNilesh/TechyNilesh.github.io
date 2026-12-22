@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Expertise from '../components/Expertise.astro';
+import Icon from '../components/Icon.astro';
+import Publication from '../components/Publication.astro';
+import photo from '../data/profile.webp';
+import { profile, inline, getMedia, getPublications, formatDate } from '../lib/site';
+import { SITE, person } from '../lib/schema';
+const news = (await getMedia()).slice(0, 6);
+const selected = (await getPublications()).filter((p) => p.data.selected);
+const labels: Record<string, string> = { email: 'Email', linkedin: 'LinkedIn', github: 'GitHub', scholar: 'Google Scholar', x: 'X' };
+// Show the username from the link. Google Scholar has none, so it keeps its name.
+const handle = (k: string, url: string) => {
+  if (k === 'email') return url.replace('mailto:', '');
+  if (k === 'scholar') return labels[k];
+  const user = new URL(url).pathname.split('/').filter(Boolean).pop() ?? labels[k] ?? k;
+  return k === 'x' ? `@${user}` : user;
+};
+const [first, ...rest] = profile.name.split(' ');
+const jsonLd = [person(new URL(photo.src, Astro.site).href), {
+  '@type': 'ProfilePage', '@id': `${SITE}/`, url: `${SITE}/`, name: profile.name, mainEntity: { '@id': `${SITE}/#person` }, isPartOf: { '@id': `${SITE}/#website` },
+}];
+---
+<Base description="AI research scientist at the University of Waikato working on AutoML, data stream learning, foundation models and agentic AI, with papers at KDD, ICLR and ICDM." jsonLd={jsonLd}>
+  <section class="intro">
+    <h1><b>{first}</b> {rest.join(' ')}</h1>
+    <p class="lead"><span>{profile.title}<i>, </i></span><span>{profile.organization}<i> · </i></span><span>{profile.location}</span></p>
+    <Image class="photo" src={photo} alt={`Portrait of ${profile.name}`} width={270} densities={[1, 2]} loading="eager" fetchpriority="high" />
+    {profile.about.map((p) => <p set:html={inline(p)} />)}
+    <ul class="social">{Object.entries(profile.social).map(([k, url]) => <li><a href={url} rel="me" title={labels[k] ?? k} aria-label={`${labels[k] ?? k}: ${handle(k, url)}`}><Icon name={k} />{handle(k, url)}</a></li>)}</ul>
+  </section>
+
+  <h2>News</h2>
+  <div class="rows">
+    {news.map((n) => <div class="row"><div>{formatDate(n.data.date)}</div><div><a href={`/media#${n.id.replace(/\/index$/, '')}`}>{n.data.title}</a></div></div>)}
+  </div>
+
+  <Expertise />
+
+  <h2>Selected publications</h2>
+  {selected.map((pub) => <Publication pub={pub} />)}
+  <p><a href="/publications">All publications</a></p>
+</Base>

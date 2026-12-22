@@ -1,0 +1,28 @@
+---
+import { list, personRef } from '../lib/schema';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Links from '../components/Links.astro';
+import { getProjects, imagesFor } from '../lib/site';
+const all = await Promise.all((await getProjects()).map(async (p) => ({ ...p, cover: imagesFor('projects', p.id)[0], Content: (await render(p)).Content })));
+const groups = [['opensource', 'Open source'], ['product', 'Products']];
+---
+<Base title="Projects" description="Open-source libraries and research software by Nilesh Verma, including TuiML, EngramX, LLMPrice and DeepImageSearch." jsonLd={[list(all.map((p) => ({ '@type': p.data.type === 'opensource' ? 'SoftwareSourceCode' : 'WebApplication', name: p.data.title, description: p.body?.trim() || p.data.subtitle, url: p.data.links.Website ?? p.data.links.GitHub, codeRepository: p.data.links.GitHub, keywords: p.data.tags, author: personRef })))]} crumbs={[['Projects', '/projects']]}>
+  <h1>Projects</h1>
+  <p class="lead">Open-source libraries, research software and products.</p>
+  {groups.map(([type, label]) => <section>
+    <h2>{label}</h2>
+    <div class="grid">
+      {all.filter((p) => p.data.type === type).map(({ data, cover, Content }) => <article class="card">
+        {cover && <Image src={cover} alt={`${data.title} preview`} width={400} densities={[1, 2]} />}
+        <div>
+          <h3>{data.title}</h3>
+          {data.subtitle && <p class="muted">{data.subtitle}</p>}
+          <Content />
+          <div class="links"><Links links={data.links} /></div>
+        </div>
+      </article>)}
+    </div>
+  </section>)}
+</Base>

@@ -1,0 +1,26 @@
+---
+import { SITE, personRef } from '../lib/schema';
+import Base from '../layouts/Base.astro';
+import Expertise from '../components/Expertise.astro';
+import Icon from '../components/Icon.astro';
+import { cv, inline } from '../lib/site';
+---
+<Base title="CV" description="Experience, education, research visits, reviewing and awards of Nilesh Verma, AI research scientist at the University of Waikato." jsonLd={[{ '@type': 'ProfilePage', '@id': `${SITE}/cv`, url: `${SITE}/cv`, name: 'CV of Nilesh Verma', mainEntity: personRef }]} crumbs={[['CV', '/cv']]}>
+  <h1>CV</h1>
+  <p class="lead"><a href="/cv.pdf"><Icon name="paper" />Download as PDF</a></p>
+  <div class="cv">
+    <h2>Experience</h2>
+    {cv.experience.map((e) => <div class="row"><div>{e.period}</div><div><h3>{e.role}</h3><p class="muted">{[e.company, e.location].filter(Boolean).join(' · ')}</p>{e.description && <p set:html={inline(e.description)} />}</div></div>)}
+    <h2>Education</h2>
+    {cv.education.map((e) => <div class="row"><div>{e.period}</div><div><h3>{e.degree}</h3><p class="muted">{e.institution}</p>{e.detail && <p set:html={inline(e.detail)} />}</div></div>)}
+    <h2>Research visits</h2>
+    {cv.visits.map((v) => <div class="row"><div>{v.period}</div><div><h3>{v.institution}</h3><p class="muted">{v.location}</p>{v.supervisor && <p>Hosted by {v.supervisor_url ? <a href={v.supervisor_url}>{v.supervisor}</a> : <Fragment set:html={inline(v.supervisor)} />}</p>}</div></div>)}
+    <h2>Academic service</h2>
+    {Object.entries(cv.service).map(([k, items]) => <div class="row"><div>{k}</div><div>{items.join('; ')}</div></div>)}
+    <h2>Awards and achievements</h2>
+    <ul>{cv.awards.map((a) => <li set:html={inline(a)} />)}</ul>
+    <Expertise />
+    <h2>Certifications</h2>
+    {cv.certifications.map((c) => <div class="row"><div>{c.year}</div><div>{c.link ? <a href={c.link}>{c.name}</a> : c.name}, {c.provider}</div></div>)}
+  </div>
+</Base>

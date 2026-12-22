@@ -1,0 +1,72 @@
+[
+  {
+    "title": "The Four Questions That Actually Matter When Choosing Your Path",
+    "link": "https://medium.com/@techynilesh/the-four-questions-that-actually-matter-when-choosing-your-path-f4b43056b7fe",
+    "date": "2026-03-31",
+    "summary": "A simple framework of Vision, Value, Relevance, and Satisfaction to help you stop second-guessing your career and life decisions, no…",
+    "image": "https://cdn-images-1.medium.com/max/1536/1*uNIbXdkTstG59WsVcLF1EA.png"
+  },
+  {
+    "title": "The Great Un-Thinking: How to Reclaim Your Mind in the Age of AI",
+    "link": "https://medium.com/@techynilesh/the-great-un-thinking-how-to-reclaim-your-mind-in-the-age-of-ai-19aa764a0116",
+    "date": "2026-02-04",
+    "summary": "After years of LLM automation, our critical thinking is atrophying. Here’s your evidence-based roadmap to transition from AI-dependent to…",
+    "image": "https://cdn-images-1.medium.com/max/2600/1*m6cj1zeE00aMumT5G5CRbw.png"
+  },
+  {
+    "title": "Data Structures & Algorithms: The Complete Guide",
+    "link": "https://medium.com/@techynilesh/data-structures-algorithms-the-complete-guide-cd67411c00f2",
+    "date": "2025-12-06",
+    "summary": "A comprehensive guide to mastering algorithms with explanations, complexity analysis, and Python implementations",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*oQDGyRrhL8vyzKwXMDzUbA.png"
+  },
+  {
+    "title": "The Future of Jobs in 2025–2030: How AI, Climate, and Demographics Will Reshape Global Careers",
+    "link": "https://medium.com/@techynilesh/the-future-of-jobs-in-2025-2030-how-ai-climate-and-demographics-will-reshape-global-careers-9a42a3add799",
+    "date": "2025-04-21",
+    "summary": "Discover key insights from the World Economic Forum’s Future of Jobs Report 2025 — from AI-driven job growth to climate-led transformation…",
+    "image": "https://cdn-images-1.medium.com/max/2600/0*ulT33BzVZ5KFVrj1"
+  },
+  {
+    "title": "Understanding File Systems and Partition Schemes: FAT, exFAT, NTFS, MBR, and GPT Explained",
+    "link": "https://medium.com/@techynilesh/understanding-file-systems-and-partition-schemes-fat-exfat-ntfs-mbr-and-gpt-explained-4b8a72b7fba2",
+    "date": "2024-07-09",
+    "summary": "Dive into the world of file systems and partition schemes. Learn the key differences between FAT, exFAT, NTFS, MBR, and GPT to optimize…",
+    "image": "https://cdn-images-1.medium.com/max/1792/1*BcqlTlHojDJPUi5cXVOodQ.png"
+  },
+  {
+    "title": "Microsoft 1-Bit LLMs: A Revolution in AI Efficiency",
+    "link": "https://medium.com/@techynilesh/microsoft-1-bit-llms-a-revolution-in-ai-efficiency-4787bca231b1",
+    "date": "2024-03-18",
+    "summary": "Discover how Microsoft’s revolutionary 1-bit Large Language Models (LLMs) are transforming natural language processing. With a focus on…",
+    "image": "https://cdn-images-1.medium.com/max/600/0*Yj2l4UrPcx0HxCSK.png"
+  },
+  {
+    "title": "Life2vec: The AI That Knows You Better Than You Do!",
+    "link": "https://medium.com/@techynilesh/life2vec-the-ai-that-knows-you-better-than-you-do-6b157255d499",
+    "date": "2023-12-27",
+    "summary": "Explore the intriguing world of Life2vec in our latest blog post, where we dive into this AI’s ability to predict life events with humor…",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*4-ndYSh-NpNJMFALIrIUsg.jpeg"
+  },
+  {
+    "title": "The Hoeffding Tree Classifier for Real-Time Data Mining",
+    "link": "https://medium.com/@techynilesh/the-hoeffding-tree-classifier-for-real-time-data-mining-09b117486a95",
+    "date": "2023-11-24",
+    "summary": "Learn all about the Hoeffding Tree algorithm for incremental decision tree learning on streaming data. Includes Python code examples for…",
+    "image": "https://cdn-images-1.medium.com/max/850/1*fDoxnRgRz5bL-Lq-RRw7yw.jpeg"
+  },
+  {
+    "title": "Transforming Machine Learning Models into APIs in Python",
+    "link": "https://medium.com/@techynilesh/transforming-machine-learning-models-into-apis-in-python-0f42b47d5d7a",
+    "date": "2023-11-21",
+    "summary": "Discover the art of transforming machine learning models into APIs using Python. Dive into step-by-step guidance, from model creation to…",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*Zgf0RdyNvg-6OguOxo48Yw.jpeg"
+  },
+  {
+    "title": "A Systematic Approach to Generating New Research Ideas for a PhD in Computing",
+    "link": "https://medium.com/@techynilesh/a-systematic-approach-to-generating-new-research-ideas-for-a-phd-in-computing-641853a0e139",
+    "date": "2023-11-14",
+    "summary": "Struggling to come up with innovative ideas for your PhD research in computer science or engineering?",
+    "image": "https://cdn-images-1.medium.com/max/2600/0*NVaodktrMlinoy0K"
+  }
+]

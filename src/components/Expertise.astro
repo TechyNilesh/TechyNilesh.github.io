@@ -1,0 +1,7 @@
+---
+import { cv } from '../lib/site';
+---
+<h2>Expertise</h2>
+<div class="cv">
+  {Object.entries(cv.skills).map(([k, items]) => <div class="row"><div>{k}</div><div>{items.join(', ')}</div></div>)}
+</div>

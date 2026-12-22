@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Links from '../../components/Links.astro';
+import { getPublications, formatDate, profile } from '../../lib/site';
+import { publication, doiOf, venueName, isSoftware } from '../../lib/schema';
+export const getStaticPaths = async () => (await getPublications()).map((pub) => ({ params: { slug: pub.id }, props: { pub } }));
+const { pub } = Astro.props;
+const { title, authors, date, type, links, keywords, venue } = pub.data;
+const { Content } = await render(pub);
+const abstract = pub.body?.trim().replace(/\s+/g, ' ') ?? '';
+const lead = `${authors.join(', ')}. ${venueName(pub)}.`;
+const description = abstract ? (abstract.length > 158 ? abstract.slice(0, 157).replace(/\s\S*$/, '') + '…' : abstract) : lead;
+// Tags that Google Scholar reads.
+const scholar = !isSoftware(pub) && ['conference', 'workshop', 'journal', 'preprint', 'book-chapter', 'thesis'].includes(type);
+const venueTag = type === 'journal' ? 'citation_journal_title' : type === 'book-chapter' ? 'citation_inbook_title' : ['conference', 'workshop'].includes(type) ? 'citation_conference_title' : undefined;
+const pdf = Object.values(links).find((u) => u.endsWith('.pdf'));
+---
+<Base title={title} description={description} ogType="article" jsonLd={[publication(pub, true)]} crumbs={[['Publications', '/publications'], [title, `/publications/${pub.id}`]]}>
+  <Fragment slot="head">
+    {scholar && <>
+      <meta name="citation_title" content={title} />
+      {authors.map((a) => <meta name="citation_author" content={a} />)}
+      <meta name="citation_publication_date" content={date.replaceAll('-', '/')} />
+      {venueTag && <meta name={venueTag} content={venueName(pub)} />}
+      {doiOf(pub) && <meta name="citation_doi" content={doiOf(pub)} />}
+      {pdf && <meta name="citation_pdf_url" content={pdf} />}
+    </>}
+  </Fragment>
+  <article class="paper">
+    <p class="small"><a href="/publications">← All publications</a></p>
+    <h1>{title}</h1>
+    <p>{authors.map((a, i) => <>{i > 0 && ', '}{a === profile.name ? <a class="me" href="/">{a}</a> : a}</>)}</p>
+    <p class="muted"><em>{venue}</em> · {formatDate(date)}</p>
+    <div class="links"><Links links={links} /></div>
+    {abstract && <><h2>Abstract</h2><Content /></>}
+    {keywords.length > 0 && <p class="muted small">Keywords: {keywords.join(', ')}</p>}
+  </article>
+</Base>

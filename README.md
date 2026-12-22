@@ -1,143 +1,77 @@
-# Nilesh Verma - Portfolio Website
+# nileshverma.com
 
-Full-stack portfolio website with a CMS admin dashboard, built on Cloudflare's edge infrastructure.
+A static site built with [Astro](https://astro.build). All content is plain files in this repository; there is no database.
 
-**Live:** [nileshverma.com](https://nileshverma.com)
+## Add or change something
 
-## Tech Stack
+| What | Where |
+|------|-------|
+| Paper | new file `src/content/publications/2027-my-paper.md` |
+| Talk, poster or news | new folder `src/content/media/my-talk/` with `index.md` and the photos |
+| Project | new folder `src/content/projects/my-project/` with `index.md` and one picture |
+| Bio and social links | `src/data/profile.yaml` |
+| Photo | replace `src/data/profile.webp` |
+| Experience, education, service, awards, expertise (`skills`) | `src/data/cv.yaml` |
+| CV PDF | replace `public/cv.pdf` |
+| Colours and layout | `src/styles/site.css` |
 
-### Frontend
-- **Framework:** React 19 + TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Routing:** React Router v7
-- **PDF Rendering:** pdfjs-dist
-- **Theming:** next-themes (dark/light mode)
-- **Hosting:** Cloudflare Pages
+The easiest way is to copy an existing file and edit it. This also works on github.com with **Add file**.
 
-### Backend
-- **Runtime:** Cloudflare Workers (Hono framework)
-- **Database:** Cloudflare D1 (SQLite)
-- **Storage:** Cloudflare R2 (images, documents)
-- **Auth:** HMAC-signed tokens with Worker secrets
+- Dates are `2027`, `2027-03` or `2027-03-15`. Lists sort themselves, newest first.
+- The home page news list shows the six newest entries in `media`.
+- `links` can have any label, for example `Paper`, `Code`, `Slides`.
+- Pictures are resized automatically and shown in file name order. Projects show the first picture only.
+- Blog posts come from Medium at build time. If Medium does not answer, `src/data/blog.json` is used. Covers are kept in `src/data/blog-covers/`.
+- Each paper gets its own page at `/publications/<file name>`, so do not rename a file after it is online.
+- Search and AI data (structured data, Google Scholar tags, sitemap, `llms.txt`, a Markdown copy of each page at `<page>.md`) is generated from the same files.
+- A missing or misspelled field stops the build and names the file.
 
-## Pages
+### Paper
 
-| Route | Description |
-|-------|-------------|
-| `/` | Home - Hero, About, Experience, Skills, Achievements, Education, Certifications, Resume |
-| `/projects` | AI products and open-source tools |
-| `/publications` | Research papers, patents, and book chapters |
-| `/media` | News features, conference talks, and posters |
-| `/blog` | Medium blog posts (fetched via RSS) |
-| `/admin` | Admin dashboard (auth required) |
+```md
+---
+title: My Paper Title
+authors: [Nilesh Verma, Albert Bifet]
+venue: KDD 2028 — ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+badge: KDD
+type: conference   # conference, journal, preprint, workshop, book, book-chapter, patent, thesis
+date: 2028-08
+selected: true     # also show on the home page
+links:
+  Paper: https://arxiv.org/abs/0000.00000
+  Code: https://github.com/TechyNilesh/example
+---
 
-## Admin Dashboard
-
-Protected admin panel at `/admin` with:
-- **Tab-based navigation** with sidebar
-- **Profile management** - name, title, organization, social links, about paragraphs
-- **CRUD for all sections** - experiences, education, skills, achievements, certifications, publications, projects, media
-- **Image management** - upload/delete images per entity via R2
-- **Resume management** - upload CVs, latest auto-served
-- **Modal-based editing** - add/edit items in popup forms
-- **Dark/light theme** matching the portfolio design
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-- Wrangler CLI (`npm install -g wrangler`)
-
-### Installation
-
-```bash
-git clone https://github.com/TechyNilesh/Nilesh-Verma-Portfolio-Website.git
-cd Nilesh-Verma-Portfolio-Website
+The abstract goes here.
 ```
 
-### Frontend Development
+### Talk, poster or news
+
+```md
+---
+title: My Talk at KDD 2028
+date: 2028-08-10
+type: presentation   # presentation, poster, news
+source: ACM KDD 2028
+links:
+  Slides: https://example.com/slides.pdf
+---
+
+What the talk was about.
+```
+
+## Run it locally
+
+Needs Node 22.23.4 or newer.
 
 ```bash
-cd frontend
 npm install
-npm run dev
+npm run dev      # live preview while editing
+npm run build    # writes the finished site to dist/
 ```
 
-### Backend Development
+## Hosting
 
-```bash
-cd backend
-npm install
-npx wrangler dev
-```
+GitHub Pages serves the site at nileshverma.com. Every push to `main` builds and publishes it, and it also rebuilds once a day to pick up new Medium posts (`.github/workflows/deploy.yml`).
 
-Create a `backend/.dev.vars` file for local secrets:
-```
-ADMIN_USER=your_username
-ADMIN_PASS=your_password
-ADMIN_SECRET=your_random_secret_key
-```
-
-### Build
-
-```bash
-cd frontend && npm run build
-cd backend && npx wrangler deploy
-```
-
-## Project Structure
-
-```
-frontend/
-├── src/
-│   ├── components/        # Reusable components (SEO, theme, loader)
-│   ├── hooks/             # Custom React hooks (useApi, useTheme)
-│   ├── layout/            # Navigation and Footer
-│   ├── lib/               # API client
-│   ├── pages/
-│   │   ├── admin/         # Admin dashboard
-│   │   │   ├── components/  # Admin UI components (CrudTab, Modal, etc.)
-│   │   │   ├── types.ts     # Shared types
-│   │   │   └── AdminPage.tsx
-│   │   ├── home/
-│   │   │   └── sections/  # Home page sections
-│   │   └── *.tsx          # Other pages
-│   └── App.tsx
-
-backend/
-├── src/
-│   ├── routes/            # API route handlers
-│   │   ├── auth.ts        # Login & token verification
-│   │   ├── profile.ts     # Profile CRUD
-│   │   ├── experiences.ts # Experiences CRUD
-│   │   ├── publications.ts # Publications CRUD
-│   │   ├── images.ts      # Image records CRUD
-│   │   ├── upload.ts      # R2 file upload/delete
-│   │   ├── assets.ts      # R2 asset serving
-│   │   └── ...            # Other entity routes
-│   ├── types.ts           # Env type definitions
-│   └── index.ts           # Hono app with CORS & auth middleware
-├── migrations/            # D1 schema migrations
-└── wrangler.toml          # Cloudflare Worker config
-```
-
-## Deployment
-
-Pushes to `main` trigger GitHub Actions which auto-deploys the frontend to Cloudflare Pages. Backend is deployed manually via `npx wrangler deploy`.
-
-### Production Secrets
-
-Set via Wrangler CLI:
-```bash
-echo "value" | npx wrangler secret put ADMIN_USER
-echo "value" | npx wrangler secret put ADMIN_PASS
-openssl rand -hex 32 | npx wrangler secret put ADMIN_SECRET
-```
-
-## License
-
-All rights reserved.
+The previous React and Cloudflare version is kept under the git tag `cloudflare-version`.

@@ -1,0 +1,139 @@
+# Everything on the CV page. Newest first.
+experience:
+  - role: Research Fellow
+    company: AI Institute, University of Waikato
+    period: Apr 2026 – Present
+    location: Hamilton, New Zealand
+    description: Lead the design and development of TuiML, an open-source agentic machine learning library for building, training and deploying ML agents. Research tabular and time-series foundation models for evolving data streams and finance. Develop tutorials and teaching material on machine learning and data streams. Research consultant to Farmmedix Lab (agri-tech), architecting an LLM-driven analytics platform.
+  - role: Research Assistant
+    company: TAIAO / AI Institute, University of Waikato
+    period: Jan 2025 – Apr 2026
+    location: Hamilton, New Zealand
+    description: Built the ML pipelines behind Weka.ai for automated training and deployment for computer vision, NLP and streaming models. Worked with industry partners to integrate LLM agents and streaming ML into their products.
+  - role: AI Consultant
+    company: Moana Digital Solutions
+    period: Nov 2023 – Aug 2024
+    location: Auckland, New Zealand
+    description: Developed AI micro SaaS products including APIs for grammar checking, text completion, and web search bots. Built comprehensive law AI Solution and AI Coach audio bot.
+  - role: Data Scientist
+    company: Amlgo Labs
+    period: May 2022 – Jun 2023
+    location: Gurugram, India
+    description: Created end-to-end AI analytical applications on AWS Cloud for automotive industry. Extracted information from unstructured text using NLP predictive modeling.
+  - role: Data Scientist
+    company: Xceedance Inc
+    period: May 2021 – May 2022
+    location: Gurugram, India
+    description: Developed deep learning and ML models for NLP and computer vision tasks (BERT, YOLO). Worked on data extraction from unstructured raw data.
+  - role: NLP/ML Developer
+    company: Gnani.ai
+    period: Feb 2021 – May 2021
+    location: Bangalore, India
+    description: Worked on speech/text analytics and created NLP models for regional languages (Hindi, Tamil, Marathi). Built Conversation AI solution for multiple languages.
+education:
+  - degree: PhD in Computer Science
+    institution: University of Waikato, New Zealand
+    period: 2023 – 2026
+    detail: "Thesis: Automated Machine Learning for Evolving Data Streams · Supervisors Prof. Albert Bifet and Prof. Bernhard Pfahringer · Oral examination passed November 2026 · Research & Enterprise Scholarship"
+  - degree: M.Sc. Computer Science
+    institution: Atal Bihari Vajpayee Vishwavidyalaya, India
+    period: "2020"
+    detail: Gold Medalist · 88.95% Aggregate Score
+  - degree: B.Sc. Computer Science
+    institution: Bilaspur University, India
+    period: "2017"
+    detail: Gold Medalist · 82.54% Aggregate Score
+visits:
+  - institution: FinAI Lab (Télécom Paris & BNP Paribas joint lab)
+    location: Paris, France
+    period: Sep 2026 – Oct 2026
+    supervisor: "[Dr. Mariam Barry](https://www.linkedin.com/in/mariam-barry-phd-00208695/) (BNP Paribas) and [Prof. Albert Bifet](https://albertbifet.com/) (Télécom Paris)"
+  - institution: Otto von Guericke University Magdeburg
+    location: Magdeburg, Germany
+    period: Oct 2026
+    supervisor: Prof. Myra Spiliopoulou
+    supervisor_url: https://www.kmd.ovgu.de/myra.html
+  - institution: CNRS Labs, Sorbonne Université
+    location: Paris, France
+    period: Sep 2025 – Oct 2025
+    supervisor: Dr. Maroua Bahri
+    supervisor_url: https://perso.lip6.fr/Maroua.Bahri
+service:
+  Organising:
+    - Web Chair, PAKDD 2027
+  Reviewer:
+    - KDD 2027
+    - AAAI 2027, 2025
+    - ICLR 2027
+    - ICDM 2026
+    - CIKM 2026
+    - NeurIPS AutoMLR Workshop 2026
+    - PRICAI 2025
+awards:
+  - Awarded the Research and Enterprise Scholarship by the University of Waikato for Ph.D. studies.
+  - Recognition of being placed 3rd in AppScript, a 48-Hour Hackathon conducted by IEEE APSIT on 6-7th Feb 2021.
+  - Secured 1st rank in The Great Indian Hiring Hackathon (Nov 2020) based on Foretelling the Retail Price, hosted by MachineHack.
+  - "Achieved 1st rank in Data Sprint #16: Electronic Products Pricing Hackathon (December 2020) hosted by DPhi."
+  - 1st rank in Robotics, Big Data, and Android Application Development university-level workshop.
+  - Various state-level news covers the development of real-time COVID-19 detection through CT-Scan software.
+  - Cleared NTA-NET exam on the first attempt and eligible for Assistant Professor in all over India.
+skills:
+  Research Areas:
+    - Automated Machine Learning
+    - Data Stream Learning
+    - Online and Continual Learning
+    - Tabular Foundation Models
+    - Time-Series Foundation Models
+    - Agentic AI
+  Machine Learning:
+    - PyTorch
+    - scikit-learn
+    - River
+    - MOA
+    - Weka
+    - TuiML
+    - Hugging Face Transformers
+    - TensorFlow
+  LLMs & Agents:
+    - Claude
+    - GPT
+    - Gemini
+    - Model Context Protocol (MCP)
+    - RAG
+    - Fine-Tuning
+    - Multi-Agent Orchestration
+    - LangChain
+  Systems & Software:
+    - Python
+    - C++
+    - TypeScript
+    - SQL
+    - FastAPI
+    - Docker
+    - Kubernetes
+    - AWS
+    - Azure
+    - GCP
+    - PostgreSQL
+    - Vector Databases
+certifications:
+  - name: Deep Learning Specialization
+    provider: DeepLearning.ai
+    year: "2020"
+    link: https://www.coursera.org/account/accomplishments/specialization/M8E9YNLQU9KJ
+  - name: Machine Learning Specialization
+    provider: Stanford / Coursera
+    year: "2020"
+    link: https://www.coursera.org/account/accomplishments/specialization/certificate/HAH73BGNA8ZG
+  - name: Data Science Math Skills
+    provider: Duke University
+    year: "2020"
+    link: https://www.coursera.org/account/accomplishments/verify/PDRAULFZAKTH
+  - name: Problem Solving
+    provider: HackerRank
+    year: "2020"
+    link: https://www.hackerrank.com/certificates/fd3a96cf6181
+  - name: Python 101 for Data Science
+    provider: IBM Cognitive Class
+    year: "2020"
+    link: https://courses.cognitiveclass.ai/certificates/8d1b178e28d64e3681d440aeaddefcb9

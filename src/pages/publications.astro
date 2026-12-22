@@ -1,0 +1,13 @@
+---
+import { list, publication } from '../lib/schema';
+import Base from '../layouts/Base.astro';
+import Publication from '../components/Publication.astro';
+import { getPublications } from '../lib/site';
+const pubs = await getPublications();
+const years = [...new Set(pubs.map((p) => p.data.date.slice(0, 4)))];
+---
+<Base title="Publications" description={`${pubs.length} publications by Nilesh Verma on AutoML, data stream learning, foundation models and agentic AI, at venues including KDD, ICLR and ICDM.`} jsonLd={[list(pubs.map((p) => publication(p)))]} crumbs={[['Publications', '/publications']]}>
+  <h1>Publications</h1>
+  <p class="lead">Papers, preprints, book chapters and patents, newest first.</p>
+  {years.map((y) => <section><h2 class="year">{y}</h2>{pubs.filter((p) => p.data.date.startsWith(y)).map((pub) => <Publication pub={pub} />)}</section>)}
+</Base>
