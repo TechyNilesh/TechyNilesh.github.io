@@ -1,32 +1,58 @@
 # nileshverma.com
 
-A static site built with [Astro](https://astro.build). All content is plain files in this repository; there is no database.
+[![Deploy](https://github.com/TechyNilesh/TechyNilesh.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/TechyNilesh/TechyNilesh.github.io/actions/workflows/deploy.yml)
 
-## Add or change something
+Source of **[nileshverma.com](https://nileshverma.com)**, the personal academic website of Nilesh Verma, AI research scientist at the University of Waikato, New Zealand.
 
-| What | Where |
-|------|-------|
-| Paper | new file `src/content/publications/2027-my-paper.md` |
-| Talk, poster or news | new folder `src/content/media/my-talk/` with `index.md` and the photos |
-| Project | new folder `src/content/projects/my-project/` with `index.md` and one picture |
-| Bio and social links | `src/data/profile.yaml` |
-| Photo | replace `src/data/profile.webp` |
-| Experience, education, service, awards, expertise (`skills`) | `src/data/cv.yaml` |
+[![Home page of nileshverma.com](.github/preview.png)](https://nileshverma.com)
+
+## About the site
+
+- **Static and fast.** Built with [Astro](https://astro.build). Pages are plain HTML with a few lines of JavaScript, for the theme switch and the phone menu.
+- **Files are the CMS.** Papers, talks and projects are Markdown files. There is no database or admin panel.
+- **Light and dark themes**, in a plain style inspired by [al-folio](https://github.com/alshedivat/al-folio).
+- **Readable by search engines and AI agents.** Structured data, Google Scholar tags, a sitemap, [`llms.txt`](https://nileshverma.com/llms.txt) and a Markdown copy of each page (for example [`/cv.md`](https://nileshverma.com/cv.md)) are generated from the same files.
+
+| Page | What is on it |
+|------|---------------|
+| [Home](https://nileshverma.com) | Bio, news, expertise, selected publications |
+| [Publications](https://nileshverma.com/publications) | All papers by year, each with its own page and abstract |
+| [Projects](https://nileshverma.com/projects) | Open-source tools and products |
+| [Talks & media](https://nileshverma.com/media) | Talks, posters and news with photos |
+| [Blog](https://nileshverma.com/blog) | Latest posts from [Medium](https://medium.com/@techynilesh) |
+| [CV](https://nileshverma.com/cv) | Experience, education, service, awards, and the PDF |
+
+## Folders
+
+```
+src/
+├── content/
+│   ├── publications/   one .md file per paper
+│   ├── media/          one folder per talk, poster or news item, with its photos
+│   └── projects/       one folder per project, with its picture
+├── data/               bio, CV details, profile photo, saved blog posts
+├── pages/              the pages of the site
+├── components/  layouts/  lib/  icons/
+└── styles/site.css     all colours and layout
+public/                 cv.pdf, favicon, share image
+cv/                     LaTeX source of the CV
+```
+
+## Updating the site
+
+Commit to `main` and the site is rebuilt and live in about a minute. Small changes can be made on github.com with **Add file** or the pencil button.
+
+| To change | Edit |
+|-----------|------|
+| Bio and social links | [`src/data/profile.yaml`](src/data/profile.yaml) |
+| Experience, education, service, awards, expertise | [`src/data/cv.yaml`](src/data/cv.yaml) |
+| Profile photo | replace `src/data/profile.webp` |
 | CV PDF | replace `public/cv.pdf` |
-| Colours and layout | `src/styles/site.css` |
+| Colours and layout | [`src/styles/site.css`](src/styles/site.css) |
 
-The easiest way is to copy an existing file and edit it. This also works on github.com with **Add file**.
+### Add a paper
 
-- Dates are `2027`, `2027-03` or `2027-03-15`. Lists sort themselves, newest first.
-- The home page news list shows the six newest entries in `media`.
-- `links` can have any label, for example `Paper`, `Code`, `Slides`.
-- Pictures are resized automatically and shown in file name order. Projects show the first picture only.
-- Blog posts come from Medium at build time. If Medium does not answer, `src/data/blog.json` is used. Covers are kept in `src/data/blog-covers/`.
-- Each paper gets its own page at `/publications/<file name>`, so do not rename a file after it is online.
-- Search and AI data (structured data, Google Scholar tags, sitemap, `llms.txt`, a Markdown copy of each page at `<page>.md`) is generated from the same files.
-- A missing or misspelled field stops the build and names the file.
-
-### Paper
+Create `src/content/publications/2028-my-paper.md`:
 
 ```md
 ---
@@ -40,12 +66,17 @@ selected: true     # also show on the home page
 links:
   Paper: https://arxiv.org/abs/0000.00000
   Code: https://github.com/TechyNilesh/example
+keywords: [AutoML, Data Streams]
 ---
 
 The abstract goes here.
 ```
 
-### Talk, poster or news
+The file name becomes the web address (`/publications/2028-my-paper`), so do not rename it once it is online.
+
+### Add a talk, poster or news item
+
+Create the folder `src/content/media/kdd-2028/`, put the photos in it, and add `index.md`:
 
 ```md
 ---
@@ -60,11 +91,41 @@ links:
 What the talk was about.
 ```
 
+The six newest items appear as news on the home page.
+
+### Add a project
+
+Create the folder `src/content/projects/my-project/`, put one picture in it, and add `index.md`:
+
+```md
+---
+title: My Project
+subtitle: One line about it
+type: opensource   # opensource, product
+order: 1           # lower numbers come first
+links:
+  Website: https://example.com
+  GitHub: https://github.com/TechyNilesh/example
+---
+
+What the project does.
+```
+
+### Good to know
+
+- Dates can be `2028`, `2028-08` or `2028-08-10`. Papers and talks sort themselves, newest first.
+- `links` can have any label.
+- Photos are resized automatically and shown in file name order.
+- A missing or misspelled field stops the build and names the file. The live site stays as it was.
+- New Medium posts are picked up by a daily rebuild. If Medium does not answer, the saved copy in `src/data/blog.json` is used.
+
 ## Run it locally
 
-Needs Node 22.23.4 or newer.
+Needs [Node.js](https://nodejs.org) 22.23.4 or newer.
 
 ```bash
+git clone https://github.com/TechyNilesh/TechyNilesh.github.io.git
+cd TechyNilesh.github.io
 npm install
 npm run dev      # live preview while editing
 npm run build    # writes the finished site to dist/
@@ -72,6 +133,8 @@ npm run build    # writes the finished site to dist/
 
 ## Hosting
 
-GitHub Pages serves the site at nileshverma.com. Every push to `main` builds and publishes it, and it also rebuilds once a day to pick up new Medium posts (`.github/workflows/deploy.yml`).
+GitHub Actions builds the site and publishes it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)). The previous React and Cloudflare version is kept under the tag [`cloudflare-version`](https://github.com/TechyNilesh/TechyNilesh.github.io/tree/cloudflare-version).
 
-The previous React and Cloudflare version is kept under the git tag `cloudflare-version`.
+## License
+
+© Nilesh Verma. All rights reserved. The CV template and fonts in `cv/` keep their own licenses.
