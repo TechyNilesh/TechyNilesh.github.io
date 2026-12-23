@@ -46,7 +46,7 @@ Commit to `main` and the site is rebuilt and live in about a minute. Small chang
 |-----------|------|
 | Bio and social links | [`src/data/profile.yaml`](src/data/profile.yaml) |
 | Experience, education, service, awards, expertise | [`src/data/cv.yaml`](src/data/cv.yaml) |
-| Profile photo | replace `src/data/profile.webp` |
+| Profile photo | replace `src/data/profile.webp` (the site serves it as `/profile.png`) |
 | CV PDF | replace `public/cv.pdf` |
 | Colours and layout | [`src/styles/site.css`](src/styles/site.css) |
 

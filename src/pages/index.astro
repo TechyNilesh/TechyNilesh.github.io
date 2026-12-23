@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
 import Publication from '../components/Publication.astro';
-import photo from '../data/profile.webp';
 import { profile, inline, getMedia, getPublications, formatDate } from '../lib/site';
 import { SITE, person } from '../lib/schema';
 const news = (await getMedia()).slice(0, 6);
@@ -18,7 +16,7 @@ const handle = (k: string, url: string) => {
   return k === 'x' ? `@${user}` : user;
 };
 const [first, ...rest] = profile.name.split(' ');
-const jsonLd = [person(new URL(photo.src, Astro.site).href), {
+const jsonLd = [person(`${SITE}/profile.png`), {
   '@type': 'ProfilePage', '@id': `${SITE}/`, url: `${SITE}/`, name: profile.name, mainEntity: { '@id': `${SITE}/#person` }, isPartOf: { '@id': `${SITE}/#website` },
 }];
 ---
@@ -26,7 +24,7 @@ const jsonLd = [person(new URL(photo.src, Astro.site).href), {
   <section class="intro">
     <h1><b>{first}</b> {rest.join(' ')}</h1>
     <p class="lead"><span>{profile.title}<i>, </i></span><span>{profile.organization}<i> · </i></span><span>{profile.location}</span></p>
-    <Image class="photo" src={photo} alt={`Portrait of ${profile.name}`} width={270} densities={[1, 2]} loading="eager" fetchpriority="high" />
+    <img class="photo" src="/profile.png" alt={`Portrait of ${profile.name}`} width="270" height="270" loading="eager" fetchpriority="high" decoding="async" />
     {profile.about.map((p) => <p set:html={inline(p)} />)}
     <ul class="social">{Object.entries(profile.social).map(([k, url]) => <li><a href={url} rel="me" title={labels[k] ?? k} aria-label={`${labels[k] ?? k}: ${handle(k, url)}`}><Icon name={k} />{handle(k, url)}</a></li>)}</ul>
   </section>
