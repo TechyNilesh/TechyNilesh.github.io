@@ -79,12 +79,14 @@ awards:
   - Cleared NTA-NET exam on the first attempt and eligible for Assistant Professor in all over India.
 skills:
   Research Areas:
+    - Adaptive Intelligence
     - Automated Machine Learning
     - Data Stream Learning
-    - Online and Continual Learning
+    - Online & Continual Learning
     - Tabular Foundation Models
     - Time-Series Foundation Models
     - Agentic AI
+    - Concept Drift Detection
   Machine Learning:
     - PyTorch
     - scikit-learn

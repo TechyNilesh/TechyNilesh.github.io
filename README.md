@@ -15,7 +15,7 @@ Source of **[nileshverma.com](https://nileshverma.com)**, the personal academic 
 
 | Page | What is on it |
 |------|---------------|
-| [Home](https://nileshverma.com) | Bio, news, expertise, selected publications |
+| [Home](https://nileshverma.com) | Bio, research areas, news, selected publications |
 | [Publications](https://nileshverma.com/publications) | All papers by year, each with its own page and abstract |
 | [Projects](https://nileshverma.com/projects) | Open-source tools and products |
 | [Talks & media](https://nileshverma.com/media) | Talks, posters and news with photos |

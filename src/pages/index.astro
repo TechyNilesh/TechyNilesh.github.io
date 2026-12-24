@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
 import Publication from '../components/Publication.astro';
+import ResearchAreas from '../components/ResearchAreas.astro';
 import { profile, inline, getMedia, getPublications, formatDate } from '../lib/site';
 import { SITE, person } from '../lib/schema';
 const news = (await getMedia()).slice(0, 6);
@@ -29,12 +29,12 @@ const jsonLd = [person(`${SITE}/profile.png`), {
     <ul class="social">{Object.entries(profile.social).map(([k, url]) => <li><a href={url} rel="me" title={labels[k] ?? k} aria-label={`${labels[k] ?? k}: ${handle(k, url)}`}><Icon name={k} />{handle(k, url)}</a></li>)}</ul>
   </section>
 
+  <ResearchAreas />
+
   <h2>News</h2>
   <div class="rows">
     {news.map((n) => <div class="row"><div>{formatDate(n.data.date)}</div><div><a href={`/media#${n.id.replace(/\/index$/, '')}`}>{n.data.title}</a></div></div>)}
   </div>
-
-  <Expertise />
 
   <h2>Selected publications</h2>
   {selected.map((pub) => <Publication pub={pub} />)}

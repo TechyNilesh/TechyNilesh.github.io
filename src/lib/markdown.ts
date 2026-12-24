@@ -27,7 +27,7 @@ const media = async (full: boolean) => section('Talks and media', (await getMedi
 const blog = async () => section('Blog', (await getPosts()).map((p) => `- [${p.title}](${p.link}) (${formatDate(p.date)}): ${p.summary}`));
 
 export const pages: Record<string, () => Promise<string[]>> = {
-  index: async () => [...about(), await media(false), expertise(), section('Selected publications', (await getPublications()).filter((p) => p.data.selected).map((p) => pubLine(p, false)))],
+  index: async () => [...about(), section('Research areas', cv.skills['Research Areas'].map((a) => `- ${a}`)), await media(false), section('Selected publications', (await getPublications()).filter((p) => p.data.selected).map((p) => pubLine(p, false)))],
   publications: async () => [`# Publications by ${profile.name}\n`, await publications(true)],
   projects: async () => [`# Projects by ${profile.name}\n`, await projects(true)],
   media: async () => [`# Talks and media, ${profile.name}\n`, await media(true)],
@@ -38,7 +38,7 @@ export const publicationMd = (p: Pub) => [`# ${p.data.title}\n`,
   [`- Authors: ${p.data.authors.join(', ')}`, `- Venue: ${p.data.venue}`, `- Date: ${p.data.date}`, `- Page: ${SITE}/publications/${p.id}`, ...Object.entries(p.data.links).map(([k, u]) => `- ${k}: ${u}`), p.data.keywords.length ? `- Keywords: ${p.data.keywords.join(', ')}` : ''].filter(Boolean).join('\n') + '\n',
   p.body?.trim() ? `## Abstract\n\n${p.body.trim()}\n` : ''].filter(Boolean);
 
-const DESCRIPTIONS: Record<string, string> = { index: 'bio, news, expertise, selected papers', publications: 'every paper with its abstract', projects: 'open-source tools and products', media: 'talks, posters and news', blog: 'articles on Medium', cv: 'experience, education, service, awards' };
+const DESCRIPTIONS: Record<string, string> = { index: 'bio, research areas, news, selected papers', publications: 'every paper with its abstract', projects: 'open-source tools and products', media: 'talks, posters and news', blog: 'articles on Medium', cv: 'experience, education, service, awards' };
 export const llmsShort = async () => [...about(),
   section('Pages in Markdown', [...Object.entries(DESCRIPTIONS).map(([k, d]) => `- [${k === 'index' ? 'Home' : k}](${SITE}/${k}.md): ${d}`), `- [Everything in one file](${SITE}/llms-full.txt)`]),
   await publications(false), await projects(false), await media(false)];
