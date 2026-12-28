@@ -4,7 +4,7 @@ authors:
   - { name: Nilesh Verma, at: [1], url: https://nileshverma.com }
   - { name: Daniel Nowak Assis, at: [2] }
   - { name: Afonso Lourenço, at: [3] }
-  - { name: Albert Bifet, at: [1], url: https://albertbifet.com }
+  - { name: Albert Bifet, at: [1, 4], url: https://albertbifet.com }
   - { name: Bernhard Pfahringer, at: [1] }
   - { name: Maroua Bahri, at: [2], url: https://perso.lip6.fr/Maroua.Bahri }
   - { name: Nick Jin Sean Lim, at: [1] }
@@ -12,6 +12,7 @@ affiliations:
   - AI Institute, University of Waikato, New Zealand
   - LIP6, CNRS, Sorbonne Université, France
   - GECAD, Polytechnic of Porto, Portugal
+  - Télécom Paris, IP Paris, France
 conference: ICLR 2027
 links:
   arXiv: https://arxiv.org/abs/2610.05352
@@ -19,8 +20,8 @@ links:
   OpenReview: https://openreview.net/forum?id=HoP6ZjH60r
 soon: [Code]
 hero: ./overview.png
-heroAlt: Overview of the study. A drifting data stream is handled by four families of methods, namely streaming learners, streaming AutoML, windowed gradient-boosted trees and in-context tabular foundation models.
-heroCaption: Four ways to adapt to a changing data stream, compared under one test-then-train protocol that measures both accuracy and cost.
+heroAlt: Overview of the study. Four families of methods adapt to a drifting data stream. Streaming learners change their parameters, streaming AutoML changes the pipeline, windowed gradient-boosted trees refit the whole model, and in-context tabular foundation models change only their context. Mean serving times range from 0.3 to 8, 4 to 39, 16 to 22 and 28 to 619 milliseconds per instance.
+heroCaption: Four ways to adapt to a changing data stream, compared under one test-then-train protocol. Orange marks the part that is updated as data arrive, and cost is the range of mean serving times.
 videoTitle: Watch the models adapt to drift
 videoCaption: Decision boundaries on a synthetic stream while the true boundary (black line) changes suddenly, returns, then changes gradually. The red dashed line is what each model has learned. kNN and the foundation models share the same 200-row memory, while SRP and ASML learn online. The foundation models are never retrained; only the rows in their context change.
 bibtex: |
@@ -49,20 +50,26 @@ bibtex: |
 
 | Method | Family | Accuracy | Mean rank | ms / instance |
 |:--|:--|--:|--:|--:|
-| **Kumo Tabular + FIFO** | Foundation model | **.870** | **1.54** | 94.2 |
-| TabFM + FIFO | Foundation model | .868 | 2.04 | 170 |
-| TabICL + FIFO | Foundation model | .860 | 3.42 | 57.0 |
-| CURE | Foundation model | .858 | 3.79 | 77.0 |
-| LightPFN + FIFO | Foundation model | .853 | 5.04 | 28.4 |
-| LightGBM | Windowed trees | .822 | 9.83 | 20.5 |
-| EvoAutoML | Streaming AutoML | .817 | 10.42 | 38.8 |
-| SRP | Streaming ensemble | .811 | 10.33 | 7.76 |
-| ARF | Streaming ensemble | .799 | 10.67 | 5.92 |
-| HAT | Streaming tree | .703 | 16.42 | 0.30 |
+| **Kumo Tabular + FIFO** | Foundation model | **.870** | **1.62** | 94.2 |
+| TabFM + FIFO | Foundation model | .868 | 2.25 | 170 |
+| TabICL + FIFO | Foundation model | .860 | 3.58 | 57.0 |
+| CURE | Foundation model | .858 | 3.96 | 77.0 |
+| LightPFN + FIFO | Foundation model | .853 | 5.21 | 28.4 |
+| LightGBM | Windowed trees | .822 | 10.75 | 20.5 |
+| EvoAutoML | Streaming AutoML | .817 | 11.25 | 38.8 |
+| SRP | Streaming ensemble | .811 | 11.25 | 7.76 |
+| ARF | Streaming ensemble | .799 | 11.50 | 5.92 |
+| HAT | Streaming tree | .703 | 17.42 | 0.30 |
 
-*Ten of the 21 methods in the paper.*
+*Ten of the 21 methods in the paper. Time is the geometric mean over the streams.*
+
+![Diagram of mean accuracy ranks for 19 methods, with a bar joining Kumo Tabular and TabFM](./ranks.png)
+*Mean accuracy rank of the 19 non-trivial methods (lower is better). The bar joins methods that are not significantly different from the best one. Only TabFM is statistically tied with Kumo Tabular.*
 
 ## Adapting to drift
+
+![Line charts of accuracy over time on four synthetic streams with abrupt, gradual, incremental and recurring drift](./drift-types.png)
+*Accuracy over time under four types of drift. Dashed lines mark concept changes. The foundation models lead early and stay ahead through most changes, but not at every moment.*
 
 ![Decision boundaries of kNN, TabPFN, TabICL and TabFM shortly after a gradual drift, with errors of 28, 20, 9 and 5 percent](./boundaries.png)
 *The same memory, four models. Some input features are irrelevant noise: they mislead kNN, while the stronger foundation models follow the true boundary.*
@@ -73,14 +80,29 @@ bibtex: |
 ## When labels arrive late
 
 ![Line charts of accuracy on four streams as the label delay grows from 0 to 1,000 instances](./label-delay.png)
-*Accuracy falls as labels arrive later. Among the methods tested here, TabFM with FIFO keeps the highest mean accuracy at every delay.*
+*Accuracy falls as labels arrive later. Kumo Tabular with FIFO keeps the highest mean accuracy at every delay, closely followed by TabFM. The foundation models lose about as much as the strongest ensembles, so their lead comes from starting higher.*
+
+## Answering many queries at once
+
+When several predictions can share one context, the cost of encoding it is shared too. Serving 100 queries per context cuts the time per instance by roughly 40 to 120 times, with a small loss in accuracy that is largest on the smart-meter stream.
+
+| Model | Stream | ms / instance, 1 query | 100 queries | Accuracy, 1 query | 100 queries |
+|:--|:--|--:|--:|--:|--:|
+| Kumo Tabular | meter | 109 | **1.48** | .942 | .911 |
+| Kumo Tabular | tree_r | 97.3 | **0.89** | .796 | .792 |
+| TabFM | meter | 659 | **16.2** | .926 | .896 |
+| TabFM | tree_r | 296 | **5.34** | .789 | .784 |
+| TabICL | meter | 88.2 | **1.89** | .906 | .875 |
+| TabICL | tree_r | 111 | **0.92** | .767 | .764 |
+
+*FIFO memory. The Kumo Tabular times for one query were measured on an NVIDIA A100, all others on an RTX A6000.*
 
 ## Why it is slow, and a way out
 
 Between two predictions only one row of the context changes, yet today's models encode all of it again. Encoding each row once and keeping it in a cache removes the repeated work.
 
 ![Diagram comparing re-encoding the whole context at each step with encoding each row once and reusing it](./cache-idea.png)
-*Re-encoding every row at each step (left) and reusing cached rows (right).*
+*Re-encoding every row at each step (left) and reusing cached rows (right). Encoded rows are in orange.*
 
 ![Line charts showing that time and GPU memory stay flat with a cache but grow when re-encoding](./cache-results.png)
 *One compact model served both ways. With the cache, time and GPU memory stay flat as the memory window grows.*
