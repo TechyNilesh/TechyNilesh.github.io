@@ -13,12 +13,18 @@ affiliations:
   - LIP6, CNRS, Sorbonne Université, France
   - GECAD, Polytechnic of Porto, Portugal
   - Télécom Paris, IP Paris, France
+logos:
+  - { name: University of Waikato, src: /logos/waikato.svg, url: https://www.waikato.ac.nz }
+  - { name: "AI Institute, University of Waikato", src: /logos/ai-institute.png, url: https://ai.waikato.ac.nz }
+  - { name: LIP6, src: /logos/lip6.png, url: https://www.lip6.fr }
+  - { name: GECAD, src: /logos/gecad.png, url: https://www.gecad.isep.ipp.pt }
+  - { name: Télécom Paris, src: /logos/telecom-paris.svg, url: https://www.telecom-paris.fr, tall: true }
 conference: ICLR 2027
 links:
   arXiv: https://arxiv.org/abs/2610.05352
   PDF: https://arxiv.org/pdf/2610.05352
+  Code: https://github.com/TechyNilesh/StreamTFM-Study
   OpenReview: https://openreview.net/forum?id=HoP6ZjH60r
-soon: [Code]
 hero: ./overview.png
 heroAlt: Overview of the study. Four families of methods adapt to a drifting data stream. Streaming learners change their parameters, streaming AutoML changes the pipeline, windowed gradient-boosted trees refit the whole model, and in-context tabular foundation models change only their context. Mean serving times range from 0.3 to 8, 4 to 39, 16 to 22 and 28 to 619 milliseconds per instance.
 heroCaption: Four ways to adapt to a changing data stream, compared under one test-then-train protocol. Orange marks the part that is updated as data arrive, and cost is the range of mean serving times.

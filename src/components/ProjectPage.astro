@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import { videosFor } from '../lib/site';
 interface Props { page: CollectionEntry<'projectPages'>; title: string; abstract?: string }
 const { page, title, abstract } = Astro.props;
-const { authors, affiliations, conference, links, soon, tldr, hero, heroAlt, heroCaption, videoTitle, videoCaption, bibtex } = page.data;
+const { authors, affiliations, logos, conference, links, soon, tldr, hero, heroAlt, heroCaption, videoTitle, videoCaption, bibtex } = page.data;
 const { Content } = await render(page);
 const { wide, mobile, poster } = videosFor(page.id);
 const icon = (label: string) => (/code/i.test(label) ? 'github' : /arxiv|pdf|paper|slides|openreview/i.test(label) ? 'paper' : 'web');
@@ -15,6 +15,7 @@ const icon = (label: string) => (/code/i.test(label) ? 'github' : /arxiv|pdf|pap
     <h1>{title}</h1>
     <p class="authors">{authors.map((a, i) => <><span>{a.url ? <a href={a.url}>{a.name}</a> : a.name}<sup>{a.at.join(',')}</sup>{i < authors.length - 1 && ','}</span>{' '}</>)}</p>
     <p class="muted small">{affiliations.map((a, i) => <span class="aff"><sup>{i + 1}</sup>{a}</span>)}</p>
+    {logos.length > 0 && <div class="logos">{logos.map((l) => <a href={l.url}><img src={l.src} alt={l.name} class:list={{ tall: l.tall }} /></a>)}</div>}
     {conference && <p class="conf">{conference}</p>}
     <div class="links">
       {Object.entries(links).map(([label, url]) => <a href={url}><Icon name={icon(label)} />{label}</a>)}

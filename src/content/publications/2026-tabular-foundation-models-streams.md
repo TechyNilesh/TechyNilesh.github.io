@@ -15,6 +15,7 @@ date: "2027"
 selected: true
 links:
   Paper: https://arxiv.org/abs/2610.05352
+  Code: https://github.com/TechyNilesh/StreamTFM-Study
   OpenReview: https://openreview.net/forum?id=HoP6ZjH60r
 keywords:
   - Tabular Foundation Models

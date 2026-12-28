@@ -22,6 +22,7 @@ export const collections = {
       links,
       soon: words,
       hero: image().optional(),
+      logos: z.array(z.object({ name: z.string(), src: z.string(), url: z.url(), tall: z.boolean().default(false) }).strict()).default([]),
       heroAlt: z.string().optional(),
       heroCaption: z.string().optional(),
       videoTitle: z.string().optional(),
